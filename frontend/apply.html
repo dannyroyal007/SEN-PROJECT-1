@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply for Hostel | Nile University Hostel Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <style>
+      .radio-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin: 8px 0 16px;
+        font-size: 14px;
+      }
+      .radio-row label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+      .readonly-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 10px 12px;
+        align-items: center;
+        font-size: 13px;
+      }
+      .readonly-val {
+        background: #f1f5fb;
+        border: 1px solid var(--border-color);
+        padding: 8px 12px;
+        border-radius: 6px;
+        color: var(--text-dark);
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-logo" style="color: #fff; justify-content: center">
+            <div class="brand-badge">N</div>
+            <div>NILE<br />UNIVERSITY</div>
+          </div>
+
+          <div class="sidebar-profile">
+            <div class="profile-circle" id="sidebarAvatar">ST</div>
+            <h4 id="sidebarName">Student Name</h4>
+            <p id="sidebarMatric">Matric No: ...</p>
+          </div>
+
+          <ul class="nav-menu">
+            <li>
+              <a href="dashboard.html"
+                ><span><i class="fa-solid fa-house"></i> Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="apply.html" class="active"
+                ><span
+                  ><i class="fa-solid fa-file-signature"></i> Apply for
+                  Hostel</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="my-application.html"
+                ><span
+                  ><i class="fa-solid fa-clipboard-list"></i> My
+                  Application</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="rooms.html"
+                ><span
+                  ><i class="fa-solid fa-bed"></i> Room Availability</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="my-application.html#notifications"
+                ><span><i class="fa-solid fa-bell"></i> Notifications</span>
+                <span class="badge-count notif-badge" style="display: none"
+                  >0</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#" id="logoutBtn"
+                ><span
+                  ><i class="fa-solid fa-right-from-bracket"></i> Logout</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="sidebar-tagline">Learn • Live • Thrive</div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <strong>Student Accommodation Portal</strong>
+          <div class="topbar-right">
+            <span id="topbarWelcome">Welcome! 👋</span>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="page-banner">
+            <div>
+              <h1>Apply for Hostel</h1>
+              <p>Secure your accommodation at Nile University</p>
+            </div>
+            <div style="font-size: 46px">
+              <i class="fa-solid fa-house-chimney"></i>
+            </div>
+          </section>
+
+          <div id="applyAlert" class="alert-box"></div>
+
+          <form id="applyForm" class="grid-2-wide">
+            <div class="card">
+              <div class="card-title">
+                <i class="fa-solid fa-circle-info"></i> Application Period
+              </div>
+              <div
+                class="info-strip"
+                style="
+                  margin-top: 0;
+                  margin-bottom: 18px;
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>
+                  <strong style="color: #03543f" id="applyPeriodName"
+                    >Loading active period...</strong
+                  >
+                  <div
+                    style="font-size: 12px; margin-top: 4px"
+                    id="applyPeriodDates"
+                  >
+                    Please wait...
+                  </div>
+                </div>
+                <div style="text-align: right">
+                  <strong
+                    style="font-size: 20px; color: var(--navy-main)"
+                    id="applyDaysLeft"
+                    >--</strong
+                  >
+                  <div style="font-size: 11px">Days Left</div>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label
+                  ><i class="fa-solid fa-bed"></i> Select Hostel
+                  <span>*</span></label
+                >
+                <select id="preferred_hostel_id" class="form-control" required>
+                  <option value="">Select a hostel</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Preferred Room Type <span>*</span></label>
+                <div class="radio-row">
+                  <label
+                    ><input
+                      type="radio"
+                      name="room_pref"
+                      value="Room of 3"
+                      checked
+                    />
+                    Room of 3</label
+                  >
+                  <label
+                    ><input type="radio" name="room_pref" value="Room of 4" />
+                    Room of 4</label
+                  >
+                  <label
+                    ><input type="radio" name="room_pref" value="Room of 5" />
+                    Room of 5</label
+                  >
+                  <label
+                    ><input type="radio" name="room_pref" value="Room of 6" />
+                    Room of 6</label
+                  >
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Additional Preferences (Optional)</label>
+                <textarea
+                  id="extraNotes"
+                  class="form-control"
+                  rows="4"
+                  placeholder="Any special requests..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px">
+              <div class="card">
+                <div class="card-title">
+                  <i class="fa-solid fa-user"></i> Personal Information
+                </div>
+                <div class="readonly-grid">
+                  <span>Full Name</span>
+                  <div class="readonly-val" id="infoFullName">-</div>
+
+                  <span>ID Number</span>
+                  <div class="readonly-val" id="infoMatric">-</div>
+
+                  <span>Level of Study</span>
+                  <div class="readonly-val" id="infoLevel">-</div>
+
+                  <span>Email</span>
+                  <div class="readonly-val" id="infoEmail">-</div>
+                </div>
+              </div>
+
+              <div class="card" style="background: #f6f9ff">
+                <div class="card-title" style="margin-bottom: 8px">
+                  <i class="fa-solid fa-circle-check"></i> Important Information
+                </div>
+                <ul
+                  style="
+                    font-size: 13px;
+                    color: var(--text-muted);
+                    padding-left: 18px;
+                    line-height: 1.6;
+                  "
+                >
+                  <li>You can only apply during an open application period.</li>
+                  <li>
+                    Room allocation is done based on university-approved
+                    criteria and gender policy.
+                  </li>
+                  <li>
+                    You will be notified via your dashboard once reviewed.
+                  </li>
+                </ul>
+              </div>
+
+              <button type="submit" id="submitApplyBtn" class="btn btn-primary">
+                <i class="fa-solid fa-paper-plane"></i> Submit Application
+              </button>
+              <a
+                href="dashboard.html"
+                style="
+                  text-align: center;
+                  font-size: 13px;
+                  font-weight: 700;
+                  color: var(--navy-main);
+                  text-decoration: none;
+                "
+                ><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a
+              >
+            </div>
+          </form>
+        </main>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      let activePeriodId = null;
+
+      (async () => {
+        const session = await initPortalShell();
+        if (!session) return;
+
+        const { user } = session;
+        document.getElementById("infoFullName").textContent =
+          user.full_name || "-";
+        document.getElementById("infoMatric").textContent =
+          user.matric_number || `NU-STU-${user.student_id || "001"}`;
+        document.getElementById("infoLevel").textContent = user.year_of_study
+          ? `${user.year_of_study}00 Level`
+          : "-";
+        document.getElementById("infoEmail").textContent = user.email || "-";
+
+        // Load active period
+        try {
+          const res = await fetch("/api/periods/active");
+          if (res.ok) {
+            const period = await res.json();
+            activePeriodId = period.period_id;
+            document.getElementById("applyPeriodName").textContent =
+              `${period.period_name} (Open)`;
+            document.getElementById("applyPeriodDates").textContent =
+              `Opens: ${formatDate(period.opening_date)} | Closes: ${formatDate(period.closing_date)}`;
+            document.getElementById("applyDaysLeft").textContent =
+              getDaysRemaining(period.closing_date);
+          } else {
+            document.getElementById("applyPeriodName").textContent =
+              "No Active Application Period";
+            document.getElementById("applyPeriodDates").textContent =
+              "Applications are currently closed.";
+            document.getElementById("submitApplyBtn").disabled = true;
+          }
+        } catch (e) {
+          console.error(e);
+        }
+
+        // Load hostels into select dropdown
+        try {
+          const res = await fetch("/api/hostels");
+          if (res.ok) {
+            const hostels = await res.json();
+            const select = document.getElementById("preferred_hostel_id");
+            hostels.forEach((h) => {
+              const opt = document.createElement("option");
+              opt.value = h.hostel_id;
+              opt.textContent = `${h.hostel_name} (${h.gender_type})`;
+              select.appendChild(opt);
+            });
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      })();
+
+      document
+        .getElementById("applyForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const alertBox = document.getElementById("applyAlert");
+          alertBox.className = "alert-box";
+
+          if (!activePeriodId) {
+            alertBox.textContent =
+              "No open application period is available right now.";
+            alertBox.classList.add("error");
+            return;
+          }
+
+          const preferred_hostel_id = Number(
+            document.getElementById("preferred_hostel_id").value,
+          );
+
+          try {
+            const res = await authFetch("/api/applications", {
+              method: "POST",
+              body: JSON.stringify({
+                period_id: activePeriodId,
+                preferred_hostel_id,
+              }),
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+              alertBox.textContent =
+                data.error || "Failed to submit application.";
+              alertBox.classList.add("error");
+              return;
+            }
+
+            alertBox.textContent =
+              "Application submitted successfully! Redirecting to My Application...";
+            alertBox.classList.add("success");
+            setTimeout(() => {
+              window.location.href = "my-application.html";
+            }, 1200);
+          } catch (err) {
+            alertBox.textContent = "Network error submitting application.";
+            alertBox.classList.add("error");
+          }
+        });
+    </script>
+  </body>
+</html>

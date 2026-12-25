@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room Availability | Nile University Hostel Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <style>
+      .filter-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .filter-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-logo" style="color: #fff; justify-content: center">
+            <div class="brand-badge">N</div>
+            <div>NILE<br />UNIVERSITY</div>
+          </div>
+
+          <div class="sidebar-profile">
+            <div class="profile-circle" id="sidebarAvatar">ST</div>
+            <h4 id="sidebarName">Student Name</h4>
+            <p id="sidebarMatric">Matric No: ...</p>
+          </div>
+
+          <ul class="nav-menu">
+            <li>
+              <a href="dashboard.html"
+                ><span><i class="fa-solid fa-house"></i> Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="apply.html"
+                ><span
+                  ><i class="fa-solid fa-file-signature"></i> Apply for
+                  Hostel</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="my-application.html"
+                ><span
+                  ><i class="fa-solid fa-clipboard-list"></i> My
+                  Application</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="rooms.html" class="active"
+                ><span
+                  ><i class="fa-solid fa-bed"></i> Room Availability</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="my-application.html#notifications"
+                ><span><i class="fa-solid fa-bell"></i> Notifications</span>
+                <span class="badge-count notif-badge" style="display: none"
+                  >0</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#" id="logoutBtn"
+                ><span
+                  ><i class="fa-solid fa-right-from-bracket"></i> Logout</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="sidebar-tagline">Learn • Live • Thrive</div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <strong>Student Accommodation Portal</strong>
+          <div class="topbar-right">
+            <span id="topbarWelcome">Welcome! 👋</span>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="page-banner">
+            <div>
+              <h1>Room Availability</h1>
+              <p>Check available rooms across all hostels</p>
+            </div>
+            <div style="font-size: 46px"><i class="fa-solid fa-bed"></i></div>
+          </section>
+
+          <div class="card">
+            <div class="filter-bar">
+              <div class="filter-group">
+                <select
+                  id="filterHostel"
+                  class="form-control"
+                  style="width: 210px"
+                >
+                  <option value="all">All Hostels</option>
+                </select>
+
+                <select
+                  id="filterType"
+                  class="form-control"
+                  style="width: 210px"
+                >
+                  <option value="all">All Room Types</option>
+                </select>
+              </div>
+
+              <button
+                id="refreshRoomsBtn"
+                class="btn btn-outline"
+                style="width: auto; padding: 10px 18px"
+              >
+                <i class="fa-solid fa-rotate"></i> Refresh
+              </button>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hostel Name</th>
+                  <th>Room Number</th>
+                  <th>Room Type</th>
+                  <th>Capacity</th>
+                  <th>Available Spaces</th>
+                  <th>Availability Status</th>
+                </tr>
+              </thead>
+              <tbody id="roomsTableBody">
+                <tr>
+                  <td colspan="6">Loading rooms...</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="info-strip">
+              <i class="fa-solid fa-circle-info"></i> Availability is updated in
+              real-time from the university database.
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      let allRooms = [];
+
+      function renderRooms() {
+        const hostelVal = document.getElementById("filterHostel").value;
+        const typeVal = document.getElementById("filterType").value;
+        const tbody = document.getElementById("roomsTableBody");
+
+        const filtered = allRooms.filter((r) => {
+          const matchHostel =
+            hostelVal === "all" || r.hostel_name === hostelVal;
+          const matchType = typeVal === "all" || r.room_type === typeVal;
+          return matchHostel && matchType;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="6">No rooms match the selected filter.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((r) => {
+            const free = Math.max(
+              0,
+              Number(r.capacity) - Number(r.active_occupants),
+            );
+            let statusPill = '<span class="pill pill-green">● Available</span>';
+            if (free === 0)
+              statusPill = '<span class="pill pill-red">● Full</span>';
+            else if (free === 1)
+              statusPill = '<span class="pill pill-yellow">● Limited</span>';
+
+            return `
+          <tr>
+            <td><strong>${r.hostel_name}</strong></td>
+            <td>${r.room_number}</td>
+            <td style="text-transform:capitalize;">${r.room_type}</td>
+            <td>${r.capacity}</td>
+            <td><strong>${free}</strong></td>
+            <td>${statusPill}</td>
+          </tr>
+        `;
+          })
+          .join("");
+      }
+
+      async function loadRooms() {
+        try {
+          const res = await fetch("/api/rooms");
+          if (!res.ok) return;
+          allRooms = await res.json();
+
+          const hostelSelect = document.getElementById("filterHostel");
+          const typeSelect = document.getElementById("filterType");
+
+          const hostels = [...new Set(allRooms.map((r) => r.hostel_name))];
+          const types = [...new Set(allRooms.map((r) => r.room_type))];
+
+          hostelSelect.innerHTML =
+            '<option value="all">All Hostels</option>' +
+            hostels.map((h) => `<option value="${h}">${h}</option>`).join("");
+
+          typeSelect.innerHTML =
+            '<option value="all">All Room Types</option>' +
+            types.map((t) => `<option value="${t}">${t}</option>`).join("");
+
+          renderRooms();
+        } catch (e) {
+          console.error(e);
+        }
+      }
+
+      (async () => {
+        const session = await initPortalShell();
+        if (!session) return;
+        await loadRooms();
+
+        document
+          .getElementById("filterHostel")
+          .addEventListener("change", renderRooms);
+        document
+          .getElementById("filterType")
+          .addEventListener("change", renderRooms);
+        document
+          .getElementById("refreshRoomsBtn")
+          .addEventListener("click", loadRooms);
+      })();
+    </script>
+  </body>
+</html>

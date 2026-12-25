@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard | Nile University Hostel Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+
+    <style>
+      .progress-track {
+        width: 100%;
+        height: 12px;
+        background: #e2e8f0;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 12px 0 8px;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--blue-primary),
+          var(--navy-main)
+        );
+        border-radius: 999px;
+        transition: width 0.4s ease;
+      }
+      .stepper {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-top: 18px;
+        text-align: center;
+        position: relative;
+      }
+      .step-circle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #cbd5e1;
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 13px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 8px;
+      }
+      .step-circle.done {
+        background: var(--blue-primary);
+        color: var(--white);
+      }
+      .step-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--navy-dark);
+      }
+      .step-sub {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+      .quick-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-layout">
+      <aside class="sidebar">
+        <div>
+          <div class="brand-logo" style="color: #fff; justify-content: center">
+            <div class="brand-badge">N</div>
+            <div>NILE<br />UNIVERSITY</div>
+          </div>
+
+          <div class="sidebar-profile">
+            <div class="profile-circle" id="sidebarAvatar">ST</div>
+            <h4 id="sidebarName">Student Name</h4>
+            <p id="sidebarMatric">Matric No: ...</p>
+          </div>
+
+          <ul class="nav-menu">
+            <li>
+              <a href="dashboard.html" class="active"
+                ><span><i class="fa-solid fa-house"></i> Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="apply.html"
+                ><span
+                  ><i class="fa-solid fa-file-signature"></i> Apply for
+                  Hostel</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="my-application.html"
+                ><span
+                  ><i class="fa-solid fa-clipboard-list"></i> My
+                  Application</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="rooms.html"
+                ><span
+                  ><i class="fa-solid fa-bed"></i> Room Availability</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="my-application.html#notifications"
+                ><span><i class="fa-solid fa-bell"></i> Notifications</span>
+                <span class="badge-count notif-badge" style="display: none"
+                  >0</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#" id="logoutBtn"
+                ><span
+                  ><i class="fa-solid fa-right-from-bracket"></i> Logout</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="sidebar-tagline">Learn • Live • Thrive</div>
+      </aside>
+
+      <div class="main-area">
+        <header class="topbar">
+          <strong>Student Accommodation Portal</strong>
+          <div class="topbar-right">
+            <a
+              href="my-application.html#notifications"
+              style="text-decoration: none; color: var(--navy-dark)"
+            >
+              <i class="fa-solid fa-bell"></i>
+              <span class="badge-count notif-badge" style="display: none"
+                >0</span
+              >
+            </a>
+            <span>|</span>
+            <span id="topbarWelcome">Welcome! 👋</span>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="page-banner">
+            <div>
+              <h1>Student Dashboard</h1>
+              <p>Manage your accommodation journey with ease.</p>
+            </div>
+            <div style="font-size: 46px"><i class="fa-solid fa-house"></i></div>
+          </section>
+
+          <section class="grid-3">
+            <div class="card">
+              <div class="card-title">
+                <i class="fa-solid fa-calendar-days"></i> Application Period
+              </div>
+              <div
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <div>
+                  <span id="periodStatusPill" class="pill pill-green"
+                    >Checking...</span
+                  >
+                  <p
+                    style="
+                      font-size: 13px;
+                      color: var(--text-muted);
+                      margin-top: 10px;
+                    "
+                    id="periodDates"
+                  >
+                    Loading dates...
+                  </p>
+                </div>
+                <div
+                  style="
+                    text-align: center;
+                    padding-left: 14px;
+                    border-left: 1px solid var(--border-color);
+                  "
+                >
+                  <div
+                    style="
+                      font-size: 28px;
+                      font-weight: 800;
+                      color: var(--navy-main);
+                    "
+                    id="daysLeft"
+                  >
+                    --
+                  </div>
+                  <div style="font-size: 12px; color: var(--text-muted)">
+                    Days Left
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <i class="fa-solid fa-bed"></i> Hostel Availability
+              </div>
+              <div style="display: flex; align-items: baseline; gap: 10px">
+                <span
+                  style="
+                    font-size: 30px;
+                    font-weight: 800;
+                    color: var(--blue-primary);
+                  "
+                  id="availPercent"
+                  >--%</span
+                >
+                <span style="font-size: 13px; color: var(--text-muted)"
+                  >Bed Spaces Available</span
+                >
+              </div>
+              <div class="progress-track">
+                <div
+                  class="progress-fill"
+                  id="availBar"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <p
+                style="font-size: 12px; color: var(--text-muted)"
+                id="availCountText"
+              >
+                Calculating spaces...
+              </p>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <span
+                  ><i class="fa-solid fa-bullhorn"></i> Latest
+                  Announcement</span
+                >
+                <a
+                  href="my-application.html#notifications"
+                  style="
+                    font-size: 12px;
+                    color: var(--blue-primary);
+                    text-decoration: none;
+                  "
+                  >View All →</a
+                >
+              </div>
+              <p
+                style="
+                  font-size: 14px;
+                  font-weight: 600;
+                  color: var(--text-dark);
+                "
+                id="latestNoticeTitle"
+              >
+                Hostel accommodation portal is live!
+              </p>
+              <p
+                style="
+                  font-size: 13px;
+                  color: var(--text-muted);
+                  margin-top: 6px;
+                "
+                id="latestNoticeDate"
+              >
+                Check open periods and apply early.
+              </p>
+            </div>
+          </section>
+
+          <section class="grid-2-wide">
+            <div class="card">
+              <div class="card-title">
+                <span
+                  ><i class="fa-solid fa-clipboard"></i> Your Application
+                  Status</span
+                >
+                <a
+                  href="my-application.html"
+                  style="
+                    font-size: 13px;
+                    color: var(--blue-primary);
+                    text-decoration: none;
+                  "
+                  >View Details →</a
+                >
+              </div>
+
+              <div class="stepper">
+                <div>
+                  <div class="step-circle" id="step1">1</div>
+                  <div class="step-label">Application Submitted</div>
+                  <div class="step-sub" id="step1Date">Not yet</div>
+                </div>
+                <div>
+                  <div class="step-circle" id="step2">2</div>
+                  <div class="step-label">Under Review</div>
+                  <div class="step-sub" id="step2Sub">Awaiting</div>
+                </div>
+                <div>
+                  <div class="step-circle" id="step3">3</div>
+                  <div class="step-label">Allocation Pending</div>
+                  <div class="step-sub" id="step3Sub">Room assignment</div>
+                </div>
+                <div>
+                  <div class="step-circle" id="step4">4</div>
+                  <div class="step-label">Result</div>
+                  <div class="step-sub" id="step4Sub">Final decision</div>
+                </div>
+              </div>
+
+              <div class="info-strip" id="statusBannerText">
+                <i class="fa-solid fa-circle-info"></i> You have not submitted a
+                hostel application for the current period yet.
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <i class="fa-solid fa-bolt"></i> Quick Actions
+              </div>
+              <div class="quick-actions">
+                <a href="apply.html" class="btn btn-primary"
+                  ><i class="fa-solid fa-file-signature"></i> Apply for Hostel
+                  <i class="fa-solid fa-arrow-right"></i
+                ></a>
+                <a href="rooms.html" class="btn btn-outline"
+                  ><i class="fa-solid fa-bed"></i> Check Room Availability
+                  <i class="fa-solid fa-arrow-right"></i
+                ></a>
+                <a
+                  href="my-application.html#notifications"
+                  class="btn btn-outline"
+                  ><i class="fa-solid fa-bell"></i> View Notifications
+                  <i class="fa-solid fa-arrow-right"></i
+                ></a>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      (async () => {
+        const session = await initPortalShell();
+        if (!session) return;
+
+        // 1. Load active application period
+        try {
+          const res = await fetch("/api/periods/active");
+          if (res.ok) {
+            const period = await res.json();
+            document.getElementById("periodStatusPill").textContent =
+              "● Currently Open";
+            document.getElementById("periodDates").innerHTML =
+              `Opens: ${formatDate(period.opening_date)}<br>Closes: ${formatDate(period.closing_date)}`;
+            document.getElementById("daysLeft").textContent = getDaysRemaining(
+              period.closing_date,
+            );
+          } else {
+            document.getElementById("periodStatusPill").textContent = "Closed";
+            document.getElementById("periodStatusPill").className =
+              "pill pill-red";
+            document.getElementById("periodDates").textContent =
+              "No open period right now.";
+            document.getElementById("daysLeft").textContent = "0";
+          }
+        } catch (e) {
+          console.error(e);
+        }
+
+        // 2. Load room availability percentage
+        try {
+          const res = await fetch("/api/rooms");
+          if (res.ok) {
+            const rooms = await res.json();
+            const totalCap = rooms.reduce(
+              (sum, r) => sum + Number(r.capacity),
+              0,
+            );
+            const occupied = rooms.reduce(
+              (sum, r) => sum + Number(r.active_occupants),
+              0,
+            );
+            const free = Math.max(0, totalCap - occupied);
+            const pct = totalCap > 0 ? Math.round((free / totalCap) * 100) : 0;
+
+            document.getElementById("availPercent").textContent = `${pct}%`;
+            document.getElementById("availBar").style.width = `${pct}%`;
+            document.getElementById("availCountText").textContent =
+              `${free} of ${totalCap} bed spaces available across ${rooms.length} rooms`;
+          }
+        } catch (e) {
+          console.error(e);
+        }
+
+        // 3. Load student's latest application status
+        try {
+          const res = await authFetch("/api/applications/my");
+          if (res.ok) {
+            const apps = await res.json();
+            if (apps.length > 0) {
+              const latest = apps[0];
+              document.getElementById("step1").classList.add("done");
+              document.getElementById("step1").textContent = "✓";
+              document.getElementById("step1Date").textContent = formatDate(
+                latest.submitted_at,
+              );
+
+              document.getElementById("step2").classList.add("done");
+              document.getElementById("step2").textContent = "✓";
+              document.getElementById("step2Sub").textContent =
+                latest.status.toUpperCase();
+
+              if (latest.status === "approved" || latest.allocation_id) {
+                document.getElementById("step3").classList.add("done");
+                document.getElementById("step3").textContent = "✓";
+                document.getElementById("step4").classList.add("done");
+                document.getElementById("step4").textContent = "✓";
+                document.getElementById("step4Sub").textContent = "Allocated";
+                document.getElementById("statusBannerText").textContent =
+                  `✅ Approved! You have been allocated ${latest.allocated_hostel || latest.preferred_hostel}, Room ${latest.room_number || "Assigned"}.`;
+              } else if (latest.status === "rejected") {
+                document.getElementById("step4").classList.add("done");
+                document.getElementById("step4Sub").textContent = "Rejected";
+                document.getElementById("statusBannerText").textContent =
+                  `❌ Application not approved. ${latest.decision_note || ""}`;
+              } else {
+                document.getElementById("statusBannerText").textContent =
+                  `ℹ️ Your application for ${latest.preferred_hostel} is currently under review. Please check back later for updates.`;
+              }
+            }
+          }
+        } catch (e) {
+          console.error(e);
+        }
+
+        // 4. Load latest notification into Announcement card
+        try {
+          const res = await authFetch("/api/notifications");
+          if (res.ok) {
+            const notes = await res.json();
+            if (notes.length > 0) {
+              document.getElementById("latestNoticeTitle").textContent =
+                notes[0].title;
+              document.getElementById("latestNoticeDate").textContent =
+                `${notes[0].message} (${formatDate(notes[0].sent_at)})`;
+            }
+          }
+        } catch (e) {
+          console.error(e);
+        }
+      })();
+    </script>
+  </body>
+</html>

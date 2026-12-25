@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Nile University Hostel Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <style>
+      .input-icon-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .input-icon-wrap .left-icon {
+        position: absolute;
+        left: 14px;
+        color: var(--navy-main);
+        font-size: 15px;
+        pointer-events: none;
+      }
+      .input-icon-wrap .form-control {
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+      .toggle-pass-btn {
+        position: absolute;
+        right: 12px;
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 15px;
+      }
+      .login-options-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 13px;
+        margin: 12px 0 18px;
+      }
+      .login-options-row label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: var(--text-dark);
+        cursor: pointer;
+      }
+      .login-options-row a {
+        color: var(--blue-primary);
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .or-divider {
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 12px;
+        font-weight: 700;
+        margin: 16px 0;
+      }
+      .or-divider::before,
+      .or-divider::after {
+        content: "";
+        flex: 1;
+        border-bottom: 1px solid var(--border-color);
+      }
+      .or-divider span {
+        padding: 0 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="public-nav">
+      <a href="login.html" class="brand-logo">
+        <div class="brand-badge">N</div>
+        <div>NILE<br />UNIVERSITY</div>
+      </a>
+      <nav class="public-nav-links">
+        <a href="index.html"
+          ><i class="fa-solid fa-house"></i> Back to Homepage</a
+        >
+      </nav>
+    </header>
+
+    <main class="auth-wrapper">
+      <section class="auth-hero">
+        <div class="hero-campus-card">
+          <span>Nile University of Nigeria</span>
+          <h3>Hostel Accommodation Portal</h3>
+        </div>
+
+        <div class="auth-hero-copy">
+          <h1>Student Accommodation Management System</h1>
+          <p style="font-size: 18px; font-weight: 600">
+            Apply. Track. Get Your Hostel.
+          </p>
+
+          <div class="hero-features">
+            <div class="hero-feature-item">
+              <i class="fa-solid fa-calendar-days" style="font-size: 20px"></i>
+              <span>Apply During Official Period</span>
+            </div>
+            <div class="hero-feature-item">
+              <i class="fa-solid fa-circle-check" style="font-size: 20px"></i>
+              <span>Fair &amp; Transparent Allocation</span>
+            </div>
+            <div class="hero-feature-item">
+              <i class="fa-solid fa-bell" style="font-size: 20px"></i>
+              <span>Get Instant Notifications</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-form-area">
+        <div class="auth-card narrow">
+          <div class="auth-header">
+            <h2 id="loginHeading">Welcome Back!</h2>
+            <p id="loginSubheading">Log in to access your account</p>
+          </div>
+
+          <div id="loginAlert" class="alert-box"></div>
+
+          <form id="loginForm">
+            <div class="form-group">
+              <div class="input-icon-wrap">
+                <i class="fa-regular fa-envelope left-icon"></i>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  placeholder="Email Address"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-lock left-icon"></i>
+                <input
+                  type="password"
+                  id="password"
+                  class="form-control"
+                  placeholder="Password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pass-btn"
+                  id="togglePassBtn"
+                  aria-label="Show password"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="login-options-row">
+              <label>
+                <input type="checkbox" id="rememberMe" />
+                <span>Remember Me</span>
+              </label>
+              <a href="forgot-password.html">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              Login <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="or-divider"><span>OR</span></div>
+
+          <a href="register.html" class="btn btn-outline">
+            <i class="fa-solid fa-user-plus"></i> Create an Account
+          </a>
+
+          <div class="auth-footer-link" id="roleSwitchRow">
+            Are you an Administrator?
+            <a href="#" id="adminModeLink">Login Here</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Pre-fill email if Remember Me was checked previously
+      const savedEmail = localStorage.getItem("rememberedEmail");
+      if (savedEmail) {
+        document.getElementById("email").value = savedEmail;
+        document.getElementById("rememberMe").checked = true;
+      }
+
+      // Show/hide password toggle
+      document.getElementById("togglePassBtn").addEventListener("click", () => {
+        const passInput = document.getElementById("password");
+        const icon = document.querySelector("#togglePassBtn i");
+        const isHidden = passInput.type === "password";
+        passInput.type = isHidden ? "text" : "password";
+        icon.className = isHidden
+          ? "fa-regular fa-eye-slash"
+          : "fa-regular fa-eye";
+      });
+
+      // Toggle Administrator / Student login prompt
+      let isAdminPrompt = false;
+      document
+        .getElementById("roleSwitchRow")
+        .addEventListener("click", (e) => {
+          if (e.target.id !== "adminModeLink") return;
+          e.preventDefault();
+          isAdminPrompt = !isAdminPrompt;
+
+          document.getElementById("loginHeading").textContent = isAdminPrompt
+            ? "Administrator Login"
+            : "Welcome Back!";
+          document.getElementById("loginSubheading").textContent = isAdminPrompt
+            ? "Sign in with your administrator credentials"
+            : "Log in to access your account";
+          document.getElementById("roleSwitchRow").innerHTML = isAdminPrompt
+            ? 'Are you a Student? <a href="#" id="adminModeLink">Login Here</a>'
+            : 'Are you an Administrator? <a href="#" id="adminModeLink">Login Here</a>';
+          document.getElementById("email").focus();
+        });
+
+      // Re-attach listener after updating link HTML
+      document
+        .getElementById("adminModeLink")
+        .addEventListener("click", arguments.callee);
+
+      // Submit login form
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const alertBox = document.getElementById("loginAlert");
+          alertBox.className = "alert-box";
+
+          const email = document.getElementById("email").value.trim();
+          const password = document.getElementById("password").value;
+
+          if (document.getElementById("rememberMe").checked) {
+            localStorage.setItem("rememberedEmail", email);
+          } else {
+            localStorage.removeItem("rememberedEmail");
+          }
+
+          try {
+            const res = await fetch("/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password }),
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+              alertBox.textContent = data.error || "Login failed.";
+              alertBox.classList.add("error");
+              return;
+            }
+
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("role", data.role);
+            localStorage.setItem("user", JSON.stringify(data.user));
+            window.location.href =
+              data.role === "admin" ? "admin-dashboard.html" : "dashboard.html";
+          } catch (err) {
+            alertBox.textContent =
+              "Network error. Make sure the backend server is running.";
+            alertBox.classList.add("error");
+          }
+        });
+    </script>
+  </body>
+</html>
