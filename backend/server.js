@@ -556,3 +556,121 @@ app.post('/api/admin/rooms', authenticateToken, requireAdmin, async (req, res) =
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
+// ==========================================
+// 5. STUDENT SETTINGS & ADMIN EXTRAS
+// ==========================================
+
+// Update student profile details
+app.patch('/api/student/profile', authenticateToken, async (req, res) => {
+  if (req.user.role !== 'student') {
+    return res.status(403).json({ error: 'Student access only.' });
+  }
+  const { full_name, phone } = req.body;
+  if (!full_name || !full_name.trim()) {
+    return res.status(400).json({ error: 'Full name is required.' });
+  }
+
+  try {
+    const { rows } = await pool.query(
+      `UPDATE student
+       SET full_name = $1, phone = $2
+       WHERE student_id = $3
+       RETURNING student_id, full_name, email, phone, gender, year_of_study`,
+      [full_name.trim(), phone ? phone.trim() : null, req.user.id]
+    );
+    res.json({ message: 'Profile updated successfully.', user: rows[0] });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to update profile.' });
+  }
+});
+
+// Change student password
+app.patch('/api/student/password', authenticateToken, async (req, res) => {
+  if (req.user.role !== 'student') {
+    return res.status(403).json({ error: 'Student access only.' });
+  }
+  const { current_password, new_password } = req.body;
+  if (!current_password || !new_password || new_password.length < 6) {
+    return res.status(400).json({ error: 'New password must be at least 6 characters.' });
+  }
+
+  try {
+    const { rows } = await pool.query('SELECT password_hash FROM student WHERE student_id = $1', [req.user.id]);
+    if (rows.length === 0) return res.status(404).json({ error: 'Student not found.' });
+
+    const valid = await bcrypt.compare(current_password, rows[0].password_hash);
+    if (!valid) return res.status(401).json({ error: 'Current password is incorrect.' });
+
+    const newHash = await bcrypt.hash(new_password, 10);
+    await pool.query('UPDATE student SET password_hash = $1 WHERE student_id = $2', [newHash, req.user.id]);
+    res.json({ message: 'Password updated successfully.' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to change password.' });
+  }
+});
+
+// Delete student account
+app.delete('/api/student/account', authenticateToken, async (req, res) => {
+  if (req.user.role !== 'student') {
+    return res.status(403).json({ error: 'Student access only.' });
+  }
+  try {
+    await pool.query('DELETE FROM student WHERE student_id = $1', [req.user.id]);
+    res.json({ message: 'Account deleted.' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Cannot delete account with active application records.' });
+  }
+});
+
+// Admin: Get active allocations list
+app.get('/api/admin/allocations', authenticateToken, requireAdmin, async (req, res) => {
+  try {
+    const { rows } = await pool.query(`
+      SELECT
+        al.allocation_id,
+        al.allocated_at,
+        al.status,
+        s.student_id,
+        s.full_name,
+        s.email,
+        h.hostel_name,
+        r.room_number,
+        r.room_type
+      FROM allocation al
+      JOIN application app ON app.application_id = al.application_id
+      JOIN student s ON s.student_id = app.student_id
+      JOIN room r ON r.room_id = al.room_id
+      JOIN hostel h ON h.hostel_id = r.hostel_id
+      ORDER BY al.allocated_at DESC
+    `);
+    res.json(rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to load allocations.' });
+  }
+});
+
+// Admin: Broadcast announcement to all students
+app.post('/api/admin/notifications/broadcast', authenticateToken, requireAdmin, async (req, res) => {
+  const { title, message, notification_type } = req.body;
+  if (!title || !message) {
+    return res.status(400).json({ error: 'Title and message are required.' });
+  }
+  try {
+    const students = await pool.query('SELECT student_id FROM student');
+    for (const s of students.rows) {
+      await pool.query(
+        `INSERT INTO notification (student_id, title, message, notification_type)
+         VALUES ($1, $2, $3, $4)`,
+        [s.student_id, title.trim(), message.trim(), notification_type || 'announcement']
+      );
+    }
+    res.status(201).json({ message: `Announcement sent to ${students.rows.length} student(s).` });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to send announcement.' });
+  }
+});

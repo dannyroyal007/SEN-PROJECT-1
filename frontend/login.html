@@ -182,9 +182,9 @@
             <i class="fa-solid fa-user-plus"></i> Create an Account
           </a>
 
-          <div class="auth-footer-link" id="roleSwitchRow">
+          <div class="auth-footer-link">
             Are you an Administrator?
-            <a href="#" id="adminModeLink">Login Here</a>
+            <a href="admin-login.html">Login Here</a>
           </div>
         </div>
       </section>
@@ -208,27 +208,6 @@
           ? "fa-regular fa-eye-slash"
           : "fa-regular fa-eye";
       });
-
-      // Toggle Administrator / Student login prompt
-      let isAdminPrompt = false;
-      document
-        .getElementById("roleSwitchRow")
-        .addEventListener("click", (e) => {
-          if (e.target.id !== "adminModeLink") return;
-          e.preventDefault();
-          isAdminPrompt = !isAdminPrompt;
-
-          document.getElementById("loginHeading").textContent = isAdminPrompt
-            ? "Administrator Login"
-            : "Welcome Back!";
-          document.getElementById("loginSubheading").textContent = isAdminPrompt
-            ? "Sign in with your administrator credentials"
-            : "Log in to access your account";
-          document.getElementById("roleSwitchRow").innerHTML = isAdminPrompt
-            ? 'Are you a Student? <a href="#" id="adminModeLink">Login Here</a>'
-            : 'Are you an Administrator? <a href="#" id="adminModeLink">Login Here</a>';
-          document.getElementById("email").focus();
-        });
 
       // Submit login form
       document

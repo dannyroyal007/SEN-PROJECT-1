@@ -3,87 +3,190 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin Dashboard | Nile University Hostel Portal</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Admin Dashboard | Nile University Accommodation Portal</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
     <style>
-      .stat-num {
-        font-size: 30px;
-        font-weight: 800;
-        color: var(--navy-main);
+      .kpi-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 18px;
       }
-      .action-row {
-        display: flex;
-        gap: 6px;
-        align-items: center;
-        flex-wrap: wrap;
-      }
-      .mini-select,
-      .mini-input {
-        padding: 6px 8px;
+      .kpi-card {
+        background: var(--white);
         border: 1px solid var(--border-color);
-        border-radius: 6px;
-        font-size: 12px;
-        background: #f9fbff;
+        border-radius: 14px;
+        padding: 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        box-shadow: 0 4px 14px rgba(16, 36, 66, 0.04);
       }
-      .btn-sm {
-        padding: 6px 10px;
-        font-size: 12px;
-        border-radius: 6px;
-        border: none;
-        cursor: pointer;
+      .kpi-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: var(--blue-soft);
+        color: var(--blue-primary);
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        flex-shrink: 0;
+      }
+      .kpi-value {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--navy-dark);
+        line-height: 1.1;
+      }
+      .kpi-label {
+        font-size: 12.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+      .progress-stack {
+        height: 16px;
+        border-radius: 999px;
+        overflow: hidden;
+        display: flex;
+        background: #e5edf8;
+        margin: 16px 0;
+      }
+      .bar-approved {
+        background: #0e9f6e;
+      }
+      .bar-pending {
+        background: #f59e0b;
+      }
+      .bar-rejected {
+        background: #e02424;
+      }
+      .legend-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-color);
+        font-size: 13.5px;
+      }
+      .legend-row:last-child {
+        border-bottom: none;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+      }
+      .quick-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .quick-tile {
+        background: var(--bg-page);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 16px 12px;
+        text-align: center;
+        text-decoration: none;
+        color: var(--navy-dark);
         font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        transition:
+          background 0.2s,
+          border-color 0.2s;
       }
-      .btn-approve {
-        background: #057a55;
-        color: #fff;
+      .quick-tile:hover {
+        background: var(--blue-soft);
+        border-color: var(--blue-primary);
       }
-      .btn-reject {
-        background: #c81e1e;
-        color: #fff;
+      .quick-tile i {
+        font-size: 20px;
+        color: var(--blue-primary);
       }
-      .btn-toggle {
-        background: var(--blue-primary);
-        color: #fff;
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 34, 89, 0.55);
+        display: none;
+        place-items: center;
+        z-index: 50;
+        padding: 16px;
+      }
+      .modal-backdrop.open {
+        display: grid;
+      }
+      @media (max-width: 900px) {
+        .kpi-grid-4 {
+          grid-template-columns: repeat(2, 1fr);
+        }
       }
     </style>
   </head>
   <body>
     <div class="portal-layout">
+      <!-- ADMIN SIDEBAR -->
       <aside class="sidebar">
         <div>
-          <div class="brand-logo" style="color: #fff; justify-content: center">
-            <div class="brand-badge">N</div>
-            <div>NILE<br />UNIVERSITY</div>
-          </div>
+          <a
+            href="admin-dashboard.html"
+            class="brand-logo"
+            style="color: #fff; justify-content: center"
+          >
+            <span class="brand-badge">N</span>
+            <span>NILE<br />UNIVERSITY</span>
+          </a>
 
           <div class="sidebar-profile">
             <div class="profile-circle" id="sidebarAvatar">AD</div>
             <h4 id="sidebarName">Admin</h4>
-            <p id="adminRoleLabel">Hostel Administrator</p>
+            <p>Accommodation Office</p>
           </div>
 
           <ul class="nav-menu">
             <li>
-              <a href="#applicationsSection" class="active"
+              <a href="admin-dashboard.html" class="active"
+                ><span><i class="fa-solid fa-house"></i> Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="admin-applications.html"
                 ><span
-                  ><i class="fa-solid fa-clipboard-list"></i> Applications</span
+                  ><i class="fa-solid fa-file-lines"></i> Applications</span
                 ></a
               >
             </li>
             <li>
-              <a href="#periodsSection"
+              <a href="admin-hostels.html"
                 ><span
-                  ><i class="fa-solid fa-calendar-days"></i> Application
-                  Periods</span
+                  ><i class="fa-solid fa-building"></i> Hostel Management</span
                 ></a
               >
             </li>
             <li>
-              <a href="#inventorySection"
+              <a href="admin-allocations.html"
                 ><span
-                  ><i class="fa-solid fa-building"></i> Hostels & Rooms</span
+                  ><i class="fa-solid fa-users-rectangle"></i> Room
+                  Allocation</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#" id="openBroadcastNav"
+                ><span
+                  ><i class="fa-solid fa-bullhorn"></i> Send Announcement</span
                 ></a
               >
             </li>
@@ -96,16 +199,22 @@
             </li>
           </ul>
         </div>
-        <div class="sidebar-tagline">Learn • Live • Thrive</div>
+
+        <div class="sidebar-tagline">Learn &bull; Live &bull; Thrive</div>
       </aside>
 
+      <!-- MAIN CONTENT -->
       <div class="main-area">
         <header class="topbar">
-          <strong>Admin Accommodation Management</strong>
+          <div style="font-weight: 700; color: var(--navy-dark)">
+            <i
+              class="fa-solid fa-bars"
+              style="margin-right: 10px; color: var(--blue-primary)"
+            ></i>
+            Admin Portal
+          </div>
           <div class="topbar-right">
-            <span class="pill pill-blue">Admin Portal</span>
-            <span>|</span>
-            <span id="topbarWelcome">Welcome! 👋</span>
+            <span id="topbarWelcome">WELCOME, ADMIN!</span>
           </div>
         </header>
 
@@ -113,516 +222,409 @@
           <section class="page-banner">
             <div>
               <h1>Admin Dashboard</h1>
-              <p>
-                Review applications, assign rooms, and manage hostel capacity.
-              </p>
+              <p>Accommodation Management Portal</p>
             </div>
-            <div style="font-size: 46px">
-              <i class="fa-solid fa-user-shield" style="font-size: 46px"></i>
-            </div>
+            <i
+              class="fa-solid fa-building-columns"
+              style="font-size: 48px; opacity: 0.9"
+            ></i>
           </section>
 
-          <div id="adminAlert" class="alert-box"></div>
+          <div id="dashAlert" class="alert-box"></div>
 
-          <!-- Overview Stats -->
-          <section class="grid-3">
+          <!-- 4 TOP KPI CARDS -->
+          <div class="kpi-grid-4">
+            <div class="kpi-card">
+              <div class="kpi-icon"><i class="fa-solid fa-file-lines"></i></div>
+              <div>
+                <div class="kpi-value" id="kpiTotalApps">0</div>
+                <div class="kpi-label">Total Applications</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon"><i class="fa-solid fa-bed"></i></div>
+              <div>
+                <div class="kpi-value" id="kpiTotalCapacity">0</div>
+                <div class="kpi-label">Total Bed Spaces</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background: #def7ec; color: #03543f">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <div>
+                <div class="kpi-value" id="kpiAllocated">0</div>
+                <div class="kpi-label">Allocated Beds</div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background: #fef3c7; color: #92400e">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <div class="kpi-value" id="kpiPending">0</div>
+                <div class="kpi-label">Pending Review</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MIDDLE ROW: APPLICATION OVERVIEW + ROOM AVAILABILITY -->
+          <div class="grid-2-wide" style="margin-bottom: 18px">
             <div class="card">
               <div class="card-title">
-                <i class="fa-solid fa-hourglass-half"></i> Pending Applications
+                <i
+                  class="fa-solid fa-chart-pie"
+                  style="color: var(--blue-primary)"
+                ></i>
+                Application Overview
               </div>
-              <div class="stat-num" id="statPending">0</div>
-              <p
-                style="
-                  font-size: 12px;
-                  color: var(--text-muted);
-                  margin-top: 4px;
-                "
-              >
-                Awaiting review & room assignment
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-title">
-                <i class="fa-solid fa-circle-check"></i> Approved & Allocated
+              <div class="progress-stack">
+                <div
+                  id="barApproved"
+                  class="bar-approved"
+                  style="width: 0%"
+                ></div>
+                <div
+                  id="barPending"
+                  class="bar-pending"
+                  style="width: 0%"
+                ></div>
+                <div
+                  id="barRejected"
+                  class="bar-rejected"
+                  style="width: 0%"
+                ></div>
               </div>
-              <div class="stat-num" id="statApproved">0</div>
-              <p
-                style="
-                  font-size: 12px;
-                  color: var(--text-muted);
-                  margin-top: 4px;
-                "
-              >
-                Students assigned to rooms
-              </p>
-            </div>
-            <div class="card">
-              <div class="card-title">
-                <i class="fa-solid fa-bed"></i> Available Bed Spaces
-              </div>
-              <div class="stat-num" id="statBeds">0</div>
-              <p
-                style="
-                  font-size: 12px;
-                  color: var(--text-muted);
-                  margin-top: 4px;
-                "
-              >
-                Open spaces across all hostels
-              </p>
-            </div>
-          </section>
-
-          <!-- Applications & Allocation Table -->
-          <section
-            class="card"
-            id="applicationsSection"
-            style="margin-bottom: 22px"
-          >
-            <div class="card-title">
-              <span
-                ><i class="fa-solid fa-clipboard-list"></i> Student Applications
-                & Room Allocation</span
-              >
-              <button
-                onclick="loadAllAdminData()"
-                class="btn btn-outline"
-                style="width: auto; padding: 6px 14px; font-size: 12px"
-              >
-                <i class="fa-solid fa-rotate"></i> Refresh
-              </button>
-            </div>
-
-            <div style="overflow-x: auto">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Student</th>
-                    <th>Gender / Level</th>
-                    <th>Preferred Hostel</th>
-                    <th>Status</th>
-                    <th>Assign Room / Decision</th>
-                  </tr>
-                </thead>
-                <tbody id="adminAppsBody">
-                  <tr>
-                    <td colspan="5">Loading applications...</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- Periods & Hostel/Room Creation -->
-          <section class="grid-2-wide">
-            <div class="card" id="periodsSection">
-              <div class="card-title">
-                <i class="fa-solid fa-calendar-days"></i> Application Periods
-              </div>
-              <form
-                id="newPeriodForm"
-                style="
-                  display: grid;
-                  grid-template-columns: 1fr 1fr;
-                  gap: 10px;
-                  margin-bottom: 16px;
-                "
-              >
-                <input
-                  type="text"
-                  id="periodName"
-                  class="form-control"
-                  placeholder="e.g. 2026/2027 Second Semester"
-                  style="grid-column: 1/-1"
-                  required
-                />
-                <input
-                  type="date"
-                  id="openingDate"
-                  class="form-control"
-                  required
-                />
-                <input
-                  type="date"
-                  id="closingDate"
-                  class="form-control"
-                  required
-                />
-                <button
-                  type="submit"
-                  class="btn btn-primary"
-                  style="grid-column: 1/-1; padding: 10px"
+              <div class="legend-row">
+                <span
+                  ><span class="dot" style="background: #0e9f6e"></span>
+                  Approved</span
                 >
-                  + Open New Application Period
-                </button>
-              </form>
-
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Period</th>
-                    <th>Closing</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="periodsBody"></tbody>
-              </table>
+                <strong id="pctApproved">0% (0)</strong>
+              </div>
+              <div class="legend-row">
+                <span
+                  ><span class="dot" style="background: #f59e0b"></span> Pending
+                  / Waitlisted</span
+                >
+                <strong id="pctPending">0% (0)</strong>
+              </div>
+              <div class="legend-row">
+                <span
+                  ><span class="dot" style="background: #e02424"></span>
+                  Rejected</span
+                >
+                <strong id="pctRejected">0% (0)</strong>
+              </div>
             </div>
 
-            <div
-              style="display: flex; flex-direction: column; gap: 18px"
-              id="inventorySection"
-            >
-              <div class="card">
-                <div class="card-title">
-                  <i class="fa-solid fa-building"></i> Add New Hostel
-                </div>
-                <form
-                  id="newHostelForm"
-                  style="display: flex; flex-direction: column; gap: 10px"
-                >
-                  <input
-                    type="text"
-                    id="newHostelName"
-                    class="form-control"
-                    placeholder="Hostel Name (e.g. Sapphire Hall)"
-                    required
-                  />
-                  <select id="newHostelGender" class="form-control" required>
-                    <option value="">Select Gender Policy</option>
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                    <option value="mixed">Mixed</option>
-                  </select>
-                  <button
-                    type="submit"
-                    class="btn btn-primary"
-                    style="padding: 10px"
-                  >
-                    + Add Hostel
-                  </button>
-                </form>
-              </div>
-
-              <div class="card">
-                <div class="card-title">
-                  <i class="fa-solid fa-bed"></i> Add New Room
-                </div>
-                <form
-                  id="newRoomForm"
+            <div class="card">
+              <div class="card-title">
+                <i
+                  class="fa-solid fa-bed"
+                  style="color: var(--blue-primary)"
+                ></i>
+                Room Availability
+                <a
+                  href="admin-hostels.html"
                   style="
-                    display: grid;
-                    grid-template-columns: 1fr 1fr;
-                    gap: 10px;
+                    font-size: 13px;
+                    color: var(--blue-primary);
+                    text-decoration: none;
                   "
+                  >View All &rarr;</a
                 >
-                  <select
-                    id="roomHostelSelect"
-                    class="form-control"
-                    style="grid-column: 1/-1"
-                    required
-                  >
-                    <option value="">Select Hostel</option>
-                  </select>
-                  <input
-                    type="text"
-                    id="newRoomNumber"
-                    class="form-control"
-                    placeholder="Room No (e.g. A103)"
-                    required
-                  />
-                  <input
-                    type="number"
-                    id="newRoomCapacity"
-                    class="form-control"
-                    placeholder="Capacity (e.g. 4)"
-                    min="1"
-                    required
-                  />
-                  <input
-                    type="text"
-                    id="newRoomType"
-                    class="form-control"
-                    placeholder="Type (e.g. standard)"
-                    style="grid-column: 1/-1"
-                    required
-                  />
-                  <button
-                    type="submit"
-                    class="btn btn-primary"
-                    style="grid-column: 1/-1; padding: 10px"
-                  >
-                    + Add Room
-                  </button>
-                </form>
+              </div>
+              <div
+                id="hostelSummaryList"
+                style="font-size: 13.5px; color: var(--text-muted)"
+              >
+                Loading hostels...
               </div>
             </div>
-          </section>
+          </div>
+
+          <!-- BOTTOM ROW: RECENT APPLICATIONS + QUICK ACTIONS -->
+          <div class="grid-2-wide">
+            <div class="card">
+              <div class="card-title">
+                <i
+                  class="fa-solid fa-clock-rotate-left"
+                  style="color: var(--blue-primary)"
+                ></i>
+                Recent Applications
+                <a
+                  href="admin-applications.html"
+                  style="
+                    font-size: 13px;
+                    color: var(--blue-primary);
+                    text-decoration: none;
+                  "
+                  >View All &rarr;</a
+                >
+              </div>
+              <div style="overflow-x: auto">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student Name</th>
+                      <th>Hostel</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentAppsBody">
+                    <tr>
+                      <td
+                        colspan="4"
+                        style="text-align: center; color: var(--text-muted)"
+                      >
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <i
+                  class="fa-solid fa-bolt"
+                  style="color: var(--blue-primary)"
+                ></i>
+                Quick Actions
+              </div>
+              <div class="quick-grid-2">
+                <a href="admin-applications.html" class="quick-tile">
+                  <i class="fa-solid fa-file-circle-check"></i>
+                  Manage Applications
+                </a>
+                <a href="admin-allocations.html" class="quick-tile">
+                  <i class="fa-solid fa-bed"></i>
+                  Allocate Rooms
+                </a>
+                <a href="admin-hostels.html" class="quick-tile">
+                  <i class="fa-solid fa-building"></i>
+                  Manage Hostels
+                </a>
+                <button type="button" id="openBroadcastBtn" class="quick-tile">
+                  <i class="fa-solid fa-bullhorn"></i>
+                  Send Announcement
+                </button>
+              </div>
+            </div>
+          </div>
         </main>
+      </div>
+    </div>
+
+    <!-- BROADCAST ANNOUNCEMENT MODAL -->
+    <div class="modal-backdrop" id="broadcastModal">
+      <div class="auth-card" style="max-width: 480px">
+        <div class="card-title">
+          <i
+            class="fa-solid fa-bullhorn"
+            style="color: var(--blue-primary)"
+          ></i>
+          Broadcast Announcement
+          <button
+            type="button"
+            id="closeBroadcastBtn"
+            style="
+              background: none;
+              border: none;
+              font-size: 18px;
+              cursor: pointer;
+              color: var(--text-muted);
+            "
+          >
+            &times;
+          </button>
+        </div>
+        <form id="broadcastForm">
+          <div class="form-group">
+            <label>Announcement Title <span>*</span></label>
+            <input
+              type="text"
+              id="annTitle"
+              class="form-control"
+              placeholder="e.g. Hostel Application Deadline Reminder"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Message <span>*</span></label>
+            <textarea
+              id="annMessage"
+              class="form-control"
+              rows="4"
+              placeholder="Write message to all registered students..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Send to All Students
+          </button>
+        </form>
       </div>
     </div>
 
     <script src="app.js"></script>
     <script>
-      let availableRooms = [];
-
-      function showAdminAlert(msg, isError = false) {
-        const box = document.getElementById("adminAlert");
-        box.textContent = msg;
-        box.className = `alert-box ${isError ? "error" : "success"}`;
-        setTimeout(() => {
-          box.className = "alert-box";
-        }, 4000);
+      function statusPill(status) {
+        const s = (status || "pending").toLowerCase();
+        if (s === "approved")
+          return '<span class="pill pill-green">Approved</span>';
+        if (s === "rejected")
+          return '<span class="pill pill-red">Rejected</span>';
+        if (s === "waitlisted")
+          return '<span class="pill pill-blue">Waitlisted</span>';
+        return '<span class="pill pill-yellow">Pending</span>';
       }
 
-      async function approveApplication(appId) {
-        const roomSelect = document.getElementById(`roomSelect_${appId}`);
-        const noteInput = document.getElementById(`noteInput_${appId}`);
-        const room_id = Number(roomSelect.value);
-
-        if (!room_id) {
-          showAdminAlert("Please select a room before approving.", true);
-          return;
-        }
-
-        const res = await authFetch("/api/admin/allocations", {
-          method: "POST",
-          body: JSON.stringify({
-            application_id: appId,
-            room_id,
-            decision_note:
-              noteInput.value.trim() || "Approved and room assigned",
-          }),
+      const modal = document.getElementById("broadcastModal");
+      document
+        .getElementById("openBroadcastBtn")
+        .addEventListener("click", () => modal.classList.add("open"));
+      document
+        .getElementById("openBroadcastNav")
+        .addEventListener("click", (e) => {
+          e.preventDefault();
+          modal.classList.add("open");
         });
-        const data = await res.json();
-        if (!res.ok)
-          return showAdminAlert(data.error || "Approval failed", true);
+      document
+        .getElementById("closeBroadcastBtn")
+        .addEventListener("click", () => modal.classList.remove("open"));
 
-        showAdminAlert(data.message);
-        await loadAllAdminData();
-      }
-
-      async function rejectApplication(appId) {
-        const noteInput = document.getElementById(`noteInput_${appId}`);
-        const res = await authFetch(
-          `/api/admin/applications/${appId}/decision`,
-          {
-            method: "PATCH",
+      document
+        .getElementById("broadcastForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const title = document.getElementById("annTitle").value;
+          const message = document.getElementById("annMessage").value;
+          const res = await authFetch("/api/admin/notifications/broadcast", {
+            method: "POST",
             body: JSON.stringify({
-              status: "rejected",
-              decision_note:
-                noteInput.value.trim() ||
-                "Application declined due to space constraints",
+              title,
+              message,
+              notification_type: "announcement",
             }),
-          },
-        );
-        const data = await res.json();
-        if (!res.ok) return showAdminAlert(data.error || "Action failed", true);
-
-        showAdminAlert("Application declined and student notified.");
-        await loadAllAdminData();
-      }
-
-      async function togglePeriod(periodId, nextStatus) {
-        const res = await authFetch(`/api/admin/periods/${periodId}`, {
-          method: "PATCH",
-          body: JSON.stringify({ status: nextStatus }),
-        });
-        if (res.ok) {
-          showAdminAlert(`Period updated to ${nextStatus}`);
-          await loadAllAdminData();
-        }
-      }
-
-      async function loadAllAdminData() {
-        // 1. Load rooms & hostels
-        const [roomsRes, hostelsRes, appsRes, periodsRes] = await Promise.all([
-          fetch("/api/rooms"),
-          fetch("/api/hostels"),
-          authFetch("/api/admin/applications"),
-          authFetch("/api/admin/periods"),
-        ]);
-
-        if (roomsRes.ok) {
-          const rooms = await roomsRes.json();
-          availableRooms = rooms.filter(
-            (r) => Number(r.active_occupants) < Number(r.capacity),
-          );
-          const freeBeds = rooms.reduce(
-            (sum, r) =>
-              sum +
-              Math.max(0, Number(r.capacity) - Number(r.active_occupants)),
-            0,
-          );
-          document.getElementById("statBeds").textContent = freeBeds;
-        }
-
-        if (hostelsRes.ok) {
-          const hostels = await hostelsRes.json();
-          const select = document.getElementById("roomHostelSelect");
-          select.innerHTML =
-            '<option value="">Select Hostel</option>' +
-            hostels
-              .map(
-                (h) =>
-                  `<option value="${h.hostel_id}">${h.hostel_name} (${h.gender_type})</option>`,
-              )
-              .join("");
-        }
-
-        if (appsRes.ok) {
-          const apps = await appsRes.json();
-          document.getElementById("statPending").textContent = apps.filter(
-            (a) => a.status === "pending",
-          ).length;
-          document.getElementById("statApproved").textContent = apps.filter(
-            (a) => a.status === "approved",
-          ).length;
-
-          const tbody = document.getElementById("adminAppsBody");
-          if (apps.length === 0) {
-            tbody.innerHTML =
-              '<tr><td colspan="5">No student applications submitted yet.</td></tr>';
-          } else {
-            tbody.innerHTML = apps
-              .map((app) => {
-                const badgeClass =
-                  app.status === "approved"
-                    ? "pill-green"
-                    : app.status === "rejected"
-                      ? "pill-red"
-                      : "pill-yellow";
-                const roomOptions = availableRooms
-                  .map(
-                    (r) =>
-                      `<option value="${r.room_id}">${r.hostel_name} - ${r.room_number} (${r.capacity - r.active_occupants} free)</option>`,
-                  )
-                  .join("");
-
-                const actionCell =
-                  app.status === "pending"
-                    ? `<div class="action-row">
-                  <select id="roomSelect_${app.application_id}" class="mini-select">
-                    <option value="">Pick room...</option>
-                    ${roomOptions}
-                  </select>
-                  <input type="text" id="noteInput_${app.application_id}" class="mini-input" placeholder="Note (optional)" style="width:120px;" />
-                  <button class="btn-sm btn-approve" onclick="approveApplication(${app.application_id})">Approve</button>
-                  <button class="btn-sm btn-reject" onclick="rejectApplication(${app.application_id})">Reject</button>
-                </div>`
-                    : `<strong>${app.allocated_hostel ? `${app.allocated_hostel} (${app.room_number})` : app.decision_note || "Reviewed"}</strong>`;
-
-                return `
-              <tr>
-                <td><strong>${app.full_name}</strong><div style="font-size:12px; color:var(--text-muted);">${app.email}</div></td>
-                <td style="text-transform:capitalize;">${app.gender} • ${app.year_of_study}00L</td>
-                <td>${app.preferred_hostel}</td>
-                <td><span class="pill ${badgeClass}">${app.status.toUpperCase()}</span></td>
-                <td>${actionCell}</td>
-              </tr>
-            `;
-              })
-              .join("");
+          });
+          const data = await res.json();
+          const alertBox = document.getElementById("dashAlert");
+          alertBox.textContent = res.ok
+            ? data.message
+            : data.error || "Failed to send.";
+          alertBox.className = `alert-box ${res.ok ? "success" : "error"}`;
+          if (res.ok) {
+            e.target.reset();
+            modal.classList.remove("open");
           }
-        }
-
-        if (periodsRes.ok) {
-          const periods = await periodsRes.json();
-          document.getElementById("periodsBody").innerHTML = periods
-            .map(
-              (p) => `
-          <tr>
-            <td><strong>${p.period_name}</strong></td>
-            <td>${formatDate(p.closing_date)}</td>
-            <td><span class="pill ${p.status === "open" ? "pill-green" : "pill-red"}">${p.status.toUpperCase()}</span></td>
-            <td>
-              <button class="btn-sm btn-toggle" onclick="togglePeriod(${p.period_id}, '${p.status === "open" ? "closed" : "open"}')">
-                ${p.status === "open" ? "Close" : "Open"}
-              </button>
-            </td>
-          </tr>
-        `,
-            )
-            .join("");
-        }
-      }
+        });
 
       (async () => {
-        if (localStorage.getItem("role") !== "admin") {
-          window.location.href = "login.html";
-          return;
-        }
         const session = await initPortalShell();
         if (!session) return;
+        if (localStorage.getItem("role") !== "admin") {
+          window.location.href = "dashboard.html";
+          return;
+        }
 
-        document.getElementById("adminRoleLabel").textContent =
-          session.user.role || "Hostel Admin";
-        await loadAllAdminData();
+        const [appsRes, roomsRes, hostelsRes] = await Promise.all([
+          authFetch("/api/admin/applications"),
+          fetch("/api/rooms"),
+          fetch("/api/hostels"),
+        ]);
 
-        document
-          .getElementById("newPeriodForm")
-          .addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const res = await authFetch("/api/admin/periods", {
-              method: "POST",
-              body: JSON.stringify({
-                period_name: document.getElementById("periodName").value.trim(),
-                opening_date: document.getElementById("openingDate").value,
-                closing_date: document.getElementById("closingDate").value,
-                status: "open",
-              }),
-            });
-            if (res.ok) {
-              e.target.reset();
-              showAdminAlert("New application period created!");
-              await loadAllAdminData();
-            }
-          });
+        const apps = appsRes.ok ? await appsRes.json() : [];
+        const rooms = roomsRes.ok ? await roomsRes.json() : [];
+        const hostels = hostelsRes.ok ? await hostelsRes.json() : [];
 
-        document
-          .getElementById("newHostelForm")
-          .addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const res = await authFetch("/api/admin/hostels", {
-              method: "POST",
-              body: JSON.stringify({
-                hostel_name: document
-                  .getElementById("newHostelName")
-                  .value.trim(),
-                gender_type: document.getElementById("newHostelGender").value,
-              }),
-            });
-            const data = await res.json();
-            if (!res.ok)
-              return showAdminAlert(data.error || "Failed to add hostel", true);
-            e.target.reset();
-            showAdminAlert("Hostel added!");
-            await loadAllAdminData();
-          });
+        const totalApps = apps.length;
+        const approved = apps.filter((a) => a.status === "approved").length;
+        const rejected = apps.filter((a) => a.status === "rejected").length;
+        const pending = totalApps - approved - rejected;
 
-        document
-          .getElementById("newRoomForm")
-          .addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const res = await authFetch("/api/admin/rooms", {
-              method: "POST",
-              body: JSON.stringify({
-                hostel_id: document.getElementById("roomHostelSelect").value,
-                room_number: document
-                  .getElementById("newRoomNumber")
-                  .value.trim(),
-                capacity: document.getElementById("newRoomCapacity").value,
-                room_type: document.getElementById("newRoomType").value.trim(),
-              }),
-            });
-            const data = await res.json();
-            if (!res.ok)
-              return showAdminAlert(data.error || "Failed to add room", true);
-            e.target.reset();
-            showAdminAlert("Room added!");
-            await loadAllAdminData();
-          });
+        const totalCap = rooms.reduce(
+          (sum, r) => sum + Number(r.capacity || 0),
+          0,
+        );
+        const allocated = rooms.reduce(
+          (sum, r) => sum + Number(r.active_occupants || 0),
+          0,
+        );
+
+        document.getElementById("kpiTotalApps").textContent = totalApps;
+        document.getElementById("kpiTotalCapacity").textContent = totalCap;
+        document.getElementById("kpiAllocated").textContent = allocated;
+        document.getElementById("kpiPending").textContent = pending;
+
+        const pctA = totalApps ? Math.round((approved / totalApps) * 100) : 0;
+        const pctP = totalApps ? Math.round((pending / totalApps) * 100) : 0;
+        const pctR = totalApps ? Math.max(0, 100 - pctA - pctP) : 0;
+
+        document.getElementById("barApproved").style.width = `${pctA}%`;
+        document.getElementById("barPending").style.width = `${pctP}%`;
+        document.getElementById("barRejected").style.width = `${pctR}%`;
+        document.getElementById("pctApproved").textContent =
+          `${pctA}% (${approved})`;
+        document.getElementById("pctPending").textContent =
+          `${pctP}% (${pending})`;
+        document.getElementById("pctRejected").textContent =
+          `${pctR}% (${rejected})`;
+
+        // Hostel availability list
+        const summaryEl = document.getElementById("hostelSummaryList");
+        if (hostels.length === 0) {
+          summaryEl.textContent = "No hostels configured yet.";
+        } else {
+          summaryEl.innerHTML = hostels
+            .map((h) => {
+              const hRooms = rooms.filter((r) => r.hostel_id === h.hostel_id);
+              const cap = hRooms.reduce(
+                (s, r) => s + Number(r.capacity || 0),
+                0,
+              );
+              const occ = hRooms.reduce(
+                (s, r) => s + Number(r.active_occupants || 0),
+                0,
+              );
+              const free = Math.max(0, cap - occ);
+              const badge =
+                free === 0
+                  ? '<span class="pill pill-red">Full</span>'
+                  : free <= 5
+                    ? '<span class="pill pill-yellow">Limited</span>'
+                    : '<span class="pill pill-green">Available</span>';
+
+              return `
+            <div class="legend-row">
+              <strong>${h.hostel_name}</strong>
+              <span style="color: var(--text-muted);">${hRooms.length} Rooms (${free}/${cap} spaces)</span>
+              ${badge}
+            </div>`;
+            })
+            .join("");
+        }
+
+        // Recent Applications table
+        const tbody = document.getElementById("recentAppsBody");
+        const recent = apps.slice(0, 5);
+        tbody.innerHTML =
+          recent.length === 0
+            ? '<tr><td colspan="4" style="text-align:center; color: var(--text-muted);">No applications submitted yet.</td></tr>'
+            : recent
+                .map(
+                  (a) => `
+            <tr>
+              <td><strong>${a.full_name}</strong></td>
+              <td>${a.preferred_hostel}</td>
+              <td>${statusPill(a.status)}</td>
+              <td>${formatDate(a.submitted_at)}</td>
+            </tr>`,
+                )
+                .join("");
       })();
     </script>
   </body>

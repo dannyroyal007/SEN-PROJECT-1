@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hostel Management | Nile University Accommodation Portal</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .sub-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+      }
+      .tab-pill {
+        padding: 10px 18px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--white);
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tab-pill.active {
+        background: var(--navy-main);
+        color: var(--white);
+        border-color: var(--navy-main);
+      }
+      .stats-mini-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .stat-box {
+        background: var(--bg-page);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .stat-box-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--blue-soft);
+        color: var(--blue-primary);
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+      }
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 12.5px;
+        border-radius: 6px;
+        width: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-layout">
+      <!-- ADMIN SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <a
+            href="admin-dashboard.html"
+            class="brand-logo"
+            style="color: #fff; justify-content: center"
+          >
+            <span class="brand-badge">N</span>
+            <span>NILE<br />UNIVERSITY</span>
+          </a>
+
+          <div class="sidebar-profile">
+            <div class="profile-circle" id="sidebarAvatar">AD</div>
+            <h4 id="sidebarName">Admin</h4>
+            <p>Accommodation Office</p>
+          </div>
+
+          <ul class="nav-menu">
+            <li>
+              <a href="admin-dashboard.html"
+                ><span><i class="fa-solid fa-house"></i> Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="admin-applications.html"
+                ><span
+                  ><i class="fa-solid fa-file-lines"></i> Applications</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="admin-hostels.html" class="active"
+                ><span
+                  ><i class="fa-solid fa-building"></i> Hostel Management</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="admin-allocations.html"
+                ><span
+                  ><i class="fa-solid fa-users-rectangle"></i> Room
+                  Allocation</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#" id="logoutBtn"
+                ><span
+                  ><i class="fa-solid fa-right-from-bracket"></i> Logout</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-tagline">Learn &bull; Live &bull; Thrive</div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-area">
+        <header class="topbar">
+          <div style="font-weight: 700; color: var(--navy-dark)">
+            <i
+              class="fa-solid fa-bars"
+              style="margin-right: 10px; color: var(--blue-primary)"
+            ></i>
+            Admin Portal
+          </div>
+          <div class="topbar-right">
+            <span id="topbarWelcome">WELCOME, ADMIN!</span>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="page-banner">
+            <div>
+              <h1>Hostel Management</h1>
+              <p>Manage hostels, rooms and availability</p>
+            </div>
+            <i
+              class="fa-solid fa-building"
+              style="font-size: 48px; opacity: 0.9"
+            ></i>
+          </section>
+
+          <div id="hostelAlert" class="alert-box"></div>
+
+          <!-- SUB-TABS -->
+          <div class="sub-tabs">
+            <button
+              type="button"
+              class="tab-pill active"
+              data-view="hostelsView"
+            >
+              <i class="fa-solid fa-building"></i> Hostels
+            </button>
+            <button type="button" class="tab-pill" data-view="roomsView">
+              <i class="fa-solid fa-bed"></i> Rooms
+            </button>
+            <button type="button" class="tab-pill" data-view="addView">
+              <i class="fa-solid fa-circle-plus"></i> Add Hostel / Room
+            </button>
+          </div>
+
+          <div class="grid-2-wide">
+            <!-- LEFT COLUMN: SWITCHABLE VIEWS -->
+            <div style="display: flex; flex-direction: column; gap: 18px">
+              <!-- VIEW 1: HOSTELS OVERVIEW -->
+              <div class="card" id="hostelsView">
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-building"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  Hostels Overview
+                </div>
+                <div style="overflow-x: auto">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>#</th>
+                        <th>Hostel Name</th>
+                        <th>Policy</th>
+                        <th>Total Beds</th>
+                        <th>Available</th>
+                        <th>Occupancy</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="hostelsOverviewBody">
+                      <tr>
+                        <td
+                          colspan="7"
+                          style="text-align: center; color: var(--text-muted)"
+                        >
+                          Loading...
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- VIEW 2: ROOMS LIST -->
+              <div class="card" id="roomsView" style="display: none">
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-bed"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  All Rooms
+                  <select
+                    id="roomHostelFilter"
+                    class="form-control"
+                    style="width: auto; padding: 6px 12px; font-size: 13px"
+                  >
+                    <option value="all">All Hostels</option>
+                  </select>
+                </div>
+                <div style="overflow-x: auto">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Hostel</th>
+                        <th>Room No.</th>
+                        <th>Type</th>
+                        <th>Capacity</th>
+                        <th>Occupied</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="roomsTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- VIEW 3: ADD HOSTEL OR ROOM -->
+              <div class="card" id="addView" style="display: none">
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-circle-plus"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  Add New Hostel
+                </div>
+                <form
+                  id="addHostelForm"
+                  style="
+                    margin-bottom: 24px;
+                    padding-bottom: 20px;
+                    border-bottom: 1px solid var(--border-color);
+                  "
+                >
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label>Hostel Name <span>*</span></label>
+                      <input
+                        type="text"
+                        id="newHostelName"
+                        class="form-control"
+                        placeholder="e.g. Abuja Hostel"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Gender Policy <span>*</span></label>
+                      <select
+                        id="newHostelGender"
+                        class="form-control"
+                        required
+                      >
+                        <option value="male">Male Only</option>
+                        <option value="female">Female Only</option>
+                        <option value="mixed">Mixed</option>
+                      </select>
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    style="width: auto"
+                  >
+                    <i class="fa-solid fa-plus"></i> Create Hostel
+                  </button>
+                </form>
+
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-bed"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  Add Room to Hostel
+                </div>
+                <form id="addRoomForm">
+                  <div class="form-grid-2">
+                    <div class="form-group">
+                      <label>Select Hostel <span>*</span></label>
+                      <select
+                        id="newRoomHostel"
+                        class="form-control"
+                        required
+                      ></select>
+                    </div>
+                    <div class="form-group">
+                      <label>Room Number <span>*</span></label>
+                      <input
+                        type="text"
+                        id="newRoomNumber"
+                        class="form-control"
+                        placeholder="e.g. A-105"
+                        required
+                      />
+                    </div>
+                    <div class="form-group">
+                      <label>Room Type <span>*</span></label>
+                      <select id="newRoomType" class="form-control" required>
+                        <option value="Room of 2">Room of 2</option>
+                        <option value="Room of 3">Room of 3</option>
+                        <option value="Room of 4" selected>Room of 4</option>
+                        <option value="Room of 6">Room of 6</option>
+                      </select>
+                    </div>
+                    <div class="form-group">
+                      <label>Bed Capacity <span>*</span></label>
+                      <input
+                        type="number"
+                        id="newRoomCapacity"
+                        class="form-control"
+                        value="4"
+                        min="1"
+                        max="12"
+                        required
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    style="width: auto"
+                  >
+                    <i class="fa-solid fa-plus"></i> Add Room
+                  </button>
+                </form>
+              </div>
+
+              <!-- RECENT ACTIVITIES -->
+              <div class="card">
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-calendar-check"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  Recent Activities
+                </div>
+                <div
+                  id="recentActivitiesList"
+                  style="font-size: 13.5px; color: var(--text-muted)"
+                >
+                  Loading recent activity...
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: HOSTEL STATISTICS + QUICK ACTIONS -->
+            <div style="display: flex; flex-direction: column; gap: 18px">
+              <div class="card">
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-chart-simple"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  Hostel Statistics
+                </div>
+                <div class="stats-mini-grid">
+                  <div class="stat-box">
+                    <div class="stat-box-icon">
+                      <i class="fa-solid fa-bed"></i>
+                    </div>
+                    <div>
+                      <div
+                        style="
+                          font-size: 20px;
+                          font-weight: 800;
+                          color: var(--navy-dark);
+                        "
+                        id="statTotalBeds"
+                      >
+                        0
+                      </div>
+                      <div style="font-size: 12px; color: var(--text-muted)">
+                        Total Spaces
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stat-box">
+                    <div
+                      class="stat-box-icon"
+                      style="background: #def7ec; color: #03543f"
+                    >
+                      <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                      <div
+                        style="
+                          font-size: 20px;
+                          font-weight: 800;
+                          color: var(--navy-dark);
+                        "
+                        id="statAvailBeds"
+                      >
+                        0
+                      </div>
+                      <div style="font-size: 12px; color: var(--text-muted)">
+                        Available
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="stat-box-icon">
+                      <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                      <div
+                        style="
+                          font-size: 20px;
+                          font-weight: 800;
+                          color: var(--navy-dark);
+                        "
+                        id="statOccupiedBeds"
+                      >
+                        0
+                      </div>
+                      <div style="font-size: 12px; color: var(--text-muted)">
+                        Occupied
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stat-box">
+                    <div
+                      class="stat-box-icon"
+                      style="background: #fef3c7; color: #92400e"
+                    >
+                      <i class="fa-solid fa-percent"></i>
+                    </div>
+                    <div>
+                      <div
+                        style="
+                          font-size: 20px;
+                          font-weight: 800;
+                          color: var(--navy-dark);
+                        "
+                        id="statOccupancyRate"
+                      >
+                        0%
+                      </div>
+                      <div style="font-size: 12px; color: var(--text-muted)">
+                        Occupancy Rate
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-wrench"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  Quick Actions
+                </div>
+                <div class="stats-mini-grid">
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="switchView('addView')"
+                  >
+                    <i class="fa-solid fa-plus"></i> Add Hostel
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="switchView('roomsView')"
+                  >
+                    <i class="fa-solid fa-bed"></i> Manage Rooms
+                  </button>
+                  <a href="admin-allocations.html" class="btn btn-outline">
+                    <i class="fa-solid fa-users-rectangle"></i> Allocate Rooms
+                  </a>
+                  <a href="admin-applications.html" class="btn btn-outline">
+                    <i class="fa-solid fa-file-lines"></i> Applications
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      let hostels = [];
+      let rooms = [];
+
+      function switchView(viewId) {
+        ["hostelsView", "roomsView", "addView"].forEach((id) => {
+          document.getElementById(id).style.display =
+            id === viewId ? "block" : "none";
+        });
+        document.querySelectorAll(".tab-pill").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === viewId);
+        });
+      }
+
+      document.querySelectorAll(".tab-pill").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+
+      function inspectHostelRooms(hostelId) {
+        document.getElementById("roomHostelFilter").value = String(hostelId);
+        renderRoomsTable();
+        switchView("roomsView");
+      }
+
+      function renderRoomsTable() {
+        const filterVal = document.getElementById("roomHostelFilter").value;
+        const list =
+          filterVal === "all"
+            ? rooms
+            : rooms.filter((r) => String(r.hostel_id) === filterVal);
+        const tbody = document.getElementById("roomsTableBody");
+
+        tbody.innerHTML =
+          list.length === 0
+            ? '<tr><td colspan="6" style="text-align:center; color: var(--text-muted);">No rooms found.</td></tr>'
+            : list
+                .map((r) => {
+                  const full = Number(r.active_occupants) >= Number(r.capacity);
+                  return `
+              <tr>
+                <td><strong>${r.hostel_name}</strong></td>
+                <td>${r.room_number}</td>
+                <td>${r.room_type}</td>
+                <td>${r.capacity}</td>
+                <td>${r.active_occupants}</td>
+                <td>${full ? '<span class="pill pill-red">Full</span>' : '<span class="pill pill-green">Available</span>'}</td>
+              </tr>`;
+                })
+                .join("");
+      }
+
+      document
+        .getElementById("roomHostelFilter")
+        .addEventListener("change", renderRoomsTable);
+
+      document
+        .getElementById("addHostelForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const hostel_name = document
+            .getElementById("newHostelName")
+            .value.trim();
+          const gender_type = document.getElementById("newHostelGender").value;
+          const alertBox = document.getElementById("hostelAlert");
+
+          const res = await authFetch("/api/admin/hostels", {
+            method: "POST",
+            body: JSON.stringify({ hostel_name, gender_type }),
+          });
+          const data = await res.json();
+          alertBox.textContent = res.ok
+            ? `Hostel "${data.hostel_name}" added.`
+            : data.error || "Failed to add hostel.";
+          alertBox.className = `alert-box ${res.ok ? "success" : "error"}`;
+          if (res.ok) {
+            e.target.reset();
+            await loadHostelData();
+            switchView("hostelsView");
+          }
+        });
+
+      document
+        .getElementById("addRoomForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const hostel_id = document.getElementById("newRoomHostel").value;
+          const room_number = document
+            .getElementById("newRoomNumber")
+            .value.trim();
+          const room_type = document.getElementById("newRoomType").value;
+          const capacity = document.getElementById("newRoomCapacity").value;
+          const alertBox = document.getElementById("hostelAlert");
+
+          const res = await authFetch("/api/admin/rooms", {
+            method: "POST",
+            body: JSON.stringify({
+              hostel_id,
+              room_number,
+              room_type,
+              capacity,
+            }),
+          });
+          const data = await res.json();
+          alertBox.textContent = res.ok
+            ? `Room ${data.room_number} added successfully.`
+            : data.error || "Failed to add room.";
+          alertBox.className = `alert-box ${res.ok ? "success" : "error"}`;
+          if (res.ok) {
+            e.target.reset();
+            await loadHostelData();
+            switchView("roomsView");
+          }
+        });
+
+      async function loadHostelData() {
+        const [hRes, rRes, aRes] = await Promise.all([
+          fetch("/api/hostels"),
+          fetch("/api/rooms"),
+          authFetch("/api/admin/applications"),
+        ]);
+
+        hostels = hRes.ok ? await hRes.json() : [];
+        rooms = rRes.ok ? await rRes.json() : [];
+        const apps = aRes.ok ? await aRes.json() : [];
+
+        const totalBeds = rooms.reduce(
+          (s, r) => s + Number(r.capacity || 0),
+          0,
+        );
+        const occupiedBeds = rooms.reduce(
+          (s, r) => s + Number(r.active_occupants || 0),
+          0,
+        );
+        const availBeds = Math.max(0, totalBeds - occupiedBeds);
+        const rate = totalBeds
+          ? Math.round((occupiedBeds / totalBeds) * 100)
+          : 0;
+
+        document.getElementById("statTotalBeds").textContent = totalBeds;
+        document.getElementById("statAvailBeds").textContent = availBeds;
+        document.getElementById("statOccupiedBeds").textContent = occupiedBeds;
+        document.getElementById("statOccupancyRate").textContent = `${rate}%`;
+
+        // Populate dropdowns
+        const opts = hostels
+          .map(
+            (h) => `<option value="${h.hostel_id}">${h.hostel_name}</option>`,
+          )
+          .join("");
+        document.getElementById("newRoomHostel").innerHTML = opts;
+        document.getElementById("roomHostelFilter").innerHTML =
+          '<option value="all">All Hostels</option>' + opts;
+
+        // Hostels Overview table
+        const tbody = document.getElementById("hostelsOverviewBody");
+        tbody.innerHTML =
+          hostels.length === 0
+            ? '<tr><td colspan="7" style="text-align:center; color: var(--text-muted);">No hostels found.</td></tr>'
+            : hostels
+                .map((h, i) => {
+                  const hRooms = rooms.filter(
+                    (r) => r.hostel_id === h.hostel_id,
+                  );
+                  const cap = hRooms.reduce(
+                    (s, r) => s + Number(r.capacity || 0),
+                    0,
+                  );
+                  const occ = hRooms.reduce(
+                    (s, r) => s + Number(r.active_occupants || 0),
+                    0,
+                  );
+                  const free = Math.max(0, cap - occ);
+                  const pct = cap ? Math.round((occ / cap) * 100) : 0;
+                  return `
+              <tr>
+                <td>${i + 1}</td>
+                <td><strong>${h.hostel_name}</strong></td>
+                <td style="text-transform: capitalize;">${h.gender_type}</td>
+                <td>${cap}</td>
+                <td>${free}</td>
+                <td>${pct}%</td>
+                <td>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="inspectHostelRooms(${h.hostel_id})">View Rooms</button>
+                </td>
+              </tr>`;
+                })
+                .join("");
+
+        renderRoomsTable();
+
+        // Recent Activities
+        const actEl = document.getElementById("recentActivitiesList");
+        const recent = apps.slice(0, 4);
+        actEl.innerHTML =
+          recent.length === 0
+            ? "No recent activities recorded."
+            : recent
+                .map(
+                  (a) => `
+            <div style="display:flex; justify-content:space-between; padding: 8px 0; border-bottom: 1px solid var(--border-color);">
+              <span>&bull; Application (${a.status}) from <strong>${a.full_name}</strong> for ${a.preferred_hostel}</span>
+              <span style="color: var(--text-muted); font-size: 12px;">${formatDate(a.submitted_at)}</span>
+            </div>`,
+                )
+                .join("");
+      }
+
+      (async () => {
+        const session = await initPortalShell();
+        if (!session) return;
+        if (localStorage.getItem("role") !== "admin") {
+          window.location.href = "dashboard.html";
+          return;
+        }
+        await loadHostelData();
+      })();
+    </script>
+  </body>
+</html>

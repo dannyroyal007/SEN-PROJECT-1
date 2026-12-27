@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Room Allocation | Nile University Accommodation Portal</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .alloc-filter-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr auto;
+        gap: 14px;
+        align-items: end;
+      }
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 12.5px;
+        border-radius: 6px;
+        width: auto;
+      }
+      .quick-grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 900px) {
+        .alloc-filter-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-layout">
+      <!-- ADMIN SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <a
+            href="admin-dashboard.html"
+            class="brand-logo"
+            style="color: #fff; justify-content: center"
+          >
+            <span class="brand-badge">N</span>
+            <span>NILE<br />UNIVERSITY</span>
+          </a>
+
+          <div class="sidebar-profile">
+            <div class="profile-circle" id="sidebarAvatar">AD</div>
+            <h4 id="sidebarName">Admin</h4>
+            <p>Accommodation Office</p>
+          </div>
+
+          <ul class="nav-menu">
+            <li>
+              <a href="admin-dashboard.html"
+                ><span><i class="fa-solid fa-house"></i> Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="admin-applications.html"
+                ><span
+                  ><i class="fa-solid fa-file-lines"></i> Applications</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="admin-hostels.html"
+                ><span
+                  ><i class="fa-solid fa-building"></i> Hostel Management</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="admin-allocations.html" class="active"
+                ><span
+                  ><i class="fa-solid fa-users-rectangle"></i> Room
+                  Allocation</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#" id="logoutBtn"
+                ><span
+                  ><i class="fa-solid fa-right-from-bracket"></i> Logout</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-tagline">Learn &bull; Live &bull; Thrive</div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-area">
+        <header class="topbar">
+          <div style="font-weight: 700; color: var(--navy-dark)">
+            <i
+              class="fa-solid fa-bars"
+              style="margin-right: 10px; color: var(--blue-primary)"
+            ></i>
+            Admin Portal
+          </div>
+          <div class="topbar-right">
+            <span id="topbarWelcome">WELCOME, ADMIN!</span>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="page-banner">
+            <div>
+              <h1>Room Allocation</h1>
+              <p>Assign rooms to eligible students</p>
+            </div>
+            <i
+              class="fa-solid fa-users-rectangle"
+              style="font-size: 48px; opacity: 0.9"
+            ></i>
+          </section>
+
+          <div id="allocAlert" class="alert-box"></div>
+
+          <!-- TOP ALLOCATION PANEL -->
+          <div class="card" style="margin-bottom: 18px">
+            <div class="card-title">
+              <i class="fa-solid fa-bed" style="color: var(--blue-primary)"></i>
+              Allocation Panel
+            </div>
+            <div class="alloc-filter-row">
+              <div class="form-group" style="margin-bottom: 0">
+                <label>Hostel</label>
+                <select id="panelHostel" class="form-control">
+                  <option value="all">All Hostels</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0">
+                <label>Room Type</label>
+                <select id="panelRoomType" class="form-control">
+                  <option value="all">All Room Types</option>
+                </select>
+              </div>
+              <button
+                type="button"
+                id="findRoomsBtn"
+                class="btn btn-primary"
+                style="width: auto"
+              >
+                <i class="fa-solid fa-magnifying-glass"></i> Find Available
+                Rooms
+              </button>
+            </div>
+          </div>
+
+          <!-- MIDDLE ROW: ELIGIBLE STUDENTS + AVAILABLE ROOMS -->
+          <div class="grid-2-wide" style="margin-bottom: 18px">
+            <div class="card">
+              <div class="card-title">
+                <i
+                  class="fa-solid fa-users"
+                  style="color: var(--blue-primary)"
+                ></i>
+                Eligible Students (Unassigned)
+                <label
+                  style="
+                    margin-left: auto;
+                    font-size: 13px;
+                    font-weight: 600;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                  "
+                >
+                  <input type="checkbox" id="selectAllStudents" /> Select All
+                </label>
+              </div>
+              <div style="overflow-x: auto">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Select</th>
+                      <th>Student Name</th>
+                      <th>Student ID</th>
+                      <th>Preferred Hostel</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="eligibleStudentsBody">
+                    <tr>
+                      <td
+                        colspan="6"
+                        style="text-align: center; color: var(--text-muted)"
+                      >
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <i
+                  class="fa-solid fa-door-open"
+                  style="color: var(--blue-primary)"
+                ></i>
+                Available Rooms
+              </div>
+              <div style="overflow-x: auto">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Hostel</th>
+                      <th>Room No.</th>
+                      <th>Room Type</th>
+                      <th>Available</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="availableRoomsBody">
+                    <tr>
+                      <td
+                        colspan="5"
+                        style="text-align: center; color: var(--text-muted)"
+                      >
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOTTOM ROW: ALLOCATION QUEUE + QUICK ACTIONS -->
+          <div class="grid-2-wide">
+            <div class="card">
+              <div class="card-title">
+                <i
+                  class="fa-solid fa-square-check"
+                  style="color: var(--blue-primary)"
+                ></i>
+                Allocation Queue (<span id="queueCount">0</span>)
+              </div>
+              <div style="overflow-x: auto">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Student Name</th>
+                      <th>Student ID</th>
+                      <th>Assigned Hostel</th>
+                      <th>Room</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="allocationQueueBody">
+                    <tr>
+                      <td
+                        colspan="5"
+                        style="text-align: center; color: var(--text-muted)"
+                      >
+                        Select students on the left, then click "Allocate" next
+                        to an available room.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-title">
+                <i
+                  class="fa-solid fa-bolt"
+                  style="color: var(--blue-primary)"
+                ></i>
+                Quick Actions
+              </div>
+              <div class="quick-grid-2">
+                <button
+                  type="button"
+                  id="confirmAllocBtn"
+                  class="btn btn-primary"
+                >
+                  <i class="fa-solid fa-circle-check"></i> Confirm Allocation
+                </button>
+                <button
+                  type="button"
+                  id="exportAllocBtn"
+                  class="btn btn-outline"
+                >
+                  <i class="fa-solid fa-file-export"></i> Export Allocations
+                </button>
+                <button
+                  type="button"
+                  id="resetQueueBtn"
+                  class="btn btn-outline"
+                >
+                  <i class="fa-solid fa-rotate-left"></i> Reset Selection
+                </button>
+                <a href="admin-hostels.html" class="btn btn-outline">
+                  <i class="fa-solid fa-building"></i> Hostel Overview
+                </a>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      let eligibleApps = [];
+      let rooms = [];
+      let queue = []; // [{ application_id, student_name, student_id, room_id, hostel_name, room_number, room_type }]
+
+      function renderStudents() {
+        const queuedIds = new Set(queue.map((q) => q.application_id));
+        const remaining = eligibleApps.filter(
+          (a) => !queuedIds.has(a.application_id),
+        );
+        const tbody = document.getElementById("eligibleStudentsBody");
+
+        tbody.innerHTML =
+          remaining.length === 0
+            ? '<tr><td colspan="6" style="text-align:center; color: var(--text-muted);">No unassigned students waiting.</td></tr>'
+            : remaining
+                .map(
+                  (a, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><input type="checkbox" class="student-check" value="${a.application_id}" /></td>
+              <td><strong>${a.full_name}</strong></td>
+              <td>NU-STU-${a.student_id}</td>
+              <td>${a.preferred_hostel}</td>
+              <td><span class="pill pill-yellow">${a.status}</span></td>
+            </tr>`,
+                )
+                .join("");
+      }
+
+      function renderRooms() {
+        const hostelFilter = document.getElementById("panelHostel").value;
+        const typeFilter = document.getElementById("panelRoomType").value;
+
+        const queuedPerRoom = {};
+        queue.forEach((q) => {
+          queuedPerRoom[q.room_id] = (queuedPerRoom[q.room_id] || 0) + 1;
+        });
+
+        const list = rooms.filter((r) => {
+          if (hostelFilter !== "all" && String(r.hostel_id) !== hostelFilter)
+            return false;
+          if (typeFilter !== "all" && r.room_type !== typeFilter) return false;
+          const left =
+            Number(r.capacity) -
+            Number(r.active_occupants) -
+            (queuedPerRoom[r.room_id] || 0);
+          return left > 0;
+        });
+
+        const tbody = document.getElementById("availableRoomsBody");
+        tbody.innerHTML =
+          list.length === 0
+            ? '<tr><td colspan="5" style="text-align:center; color: var(--text-muted);">No rooms with open spaces match this filter.</td></tr>'
+            : list
+                .map((r) => {
+                  const left =
+                    Number(r.capacity) -
+                    Number(r.active_occupants) -
+                    (queuedPerRoom[r.room_id] || 0);
+                  return `
+              <tr>
+                <td><strong>${r.hostel_name}</strong></td>
+                <td>${r.room_number}</td>
+                <td>${r.room_type}</td>
+                <td>${left}</td>
+                <td>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="queueRoomForSelected(${r.room_id})">Allocate</button>
+                </td>
+              </tr>`;
+                })
+                .join("");
+      }
+
+      function renderQueue() {
+        document.getElementById("queueCount").textContent = queue.length;
+        const tbody = document.getElementById("allocationQueueBody");
+        tbody.innerHTML =
+          queue.length === 0
+            ? '<tr><td colspan="5" style="text-align:center; color: var(--text-muted);">Select students on the left, then click "Allocate" next to an available room.</td></tr>'
+            : queue
+                .map(
+                  (item) => `
+            <tr>
+              <td><strong>${item.student_name}</strong></td>
+              <td>NU-STU-${item.student_id}</td>
+              <td>${item.hostel_name}</td>
+              <td>Room ${item.room_number} (${item.room_type})</td>
+              <td>
+                <button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c; border-color:#f8b4b4;" onclick="removeFromQueue(${item.application_id})">
+                  <i class="fa-solid fa-trash"></i> Remove
+                </button>
+              </td>
+            </tr>`,
+                )
+                .join("");
+      }
+
+      function queueRoomForSelected(roomId) {
+        const checked = [
+          ...document.querySelectorAll(".student-check:checked"),
+        ].map((el) => Number(el.value));
+        if (checked.length === 0) {
+          alert("Tick at least one student checkbox on the left first.");
+          return;
+        }
+
+        const room = rooms.find((r) => r.room_id === roomId);
+        if (!room) return;
+
+        const alreadyQueued = queue.filter((q) => q.room_id === roomId).length;
+        let spacesLeft =
+          Number(room.capacity) - Number(room.active_occupants) - alreadyQueued;
+
+        if (checked.length > spacesLeft) {
+          alert(
+            `Room ${room.room_number} only has ${spacesLeft} space(s) left.`,
+          );
+          return;
+        }
+
+        checked.forEach((appId) => {
+          const app = eligibleApps.find((a) => a.application_id === appId);
+          if (app && spacesLeft > 0) {
+            queue.push({
+              application_id: app.application_id,
+              student_name: app.full_name,
+              student_id: app.student_id,
+              room_id: room.room_id,
+              hostel_name: room.hostel_name,
+              room_number: room.room_number,
+              room_type: room.room_type,
+            });
+            spacesLeft--;
+          }
+        });
+
+        document.getElementById("selectAllStudents").checked = false;
+        renderStudents();
+        renderRooms();
+        renderQueue();
+      }
+
+      function removeFromQueue(appId) {
+        queue = queue.filter((q) => q.application_id !== appId);
+        renderStudents();
+        renderRooms();
+        renderQueue();
+      }
+
+      document
+        .getElementById("selectAllStudents")
+        .addEventListener("change", (e) => {
+          document.querySelectorAll(".student-check").forEach((cb) => {
+            cb.checked = e.target.checked;
+          });
+        });
+
+      document
+        .getElementById("findRoomsBtn")
+        .addEventListener("click", renderRooms);
+      document
+        .getElementById("panelHostel")
+        .addEventListener("change", renderRooms);
+      document
+        .getElementById("panelRoomType")
+        .addEventListener("change", renderRooms);
+
+      document.getElementById("resetQueueBtn").addEventListener("click", () => {
+        queue = [];
+        document.getElementById("selectAllStudents").checked = false;
+        renderStudents();
+        renderRooms();
+        renderQueue();
+      });
+
+      document
+        .getElementById("confirmAllocBtn")
+        .addEventListener("click", async () => {
+          if (queue.length === 0) {
+            alert("Add at least one student to the Allocation Queue first.");
+            return;
+          }
+
+          const alertBox = document.getElementById("allocAlert");
+          let successCount = 0;
+
+          for (const item of queue) {
+            const res = await authFetch("/api/admin/allocations", {
+              method: "POST",
+              body: JSON.stringify({
+                application_id: item.application_id,
+                room_id: item.room_id,
+                decision_note: `Allocated ${item.hostel_name}, Room ${item.room_number}`,
+              }),
+            });
+            if (res.ok) successCount++;
+          }
+
+          alertBox.textContent = `Successfully allocated rooms for ${successCount} student(s) and sent notifications.`;
+          alertBox.className = "alert-box success";
+          queue = [];
+          await loadAllocationPage();
+        });
+
+      document
+        .getElementById("exportAllocBtn")
+        .addEventListener("click", async () => {
+          const res = await authFetch("/api/admin/allocations");
+          if (!res.ok) return;
+          const rows = await res.json();
+          const csv = [
+            "Allocation ID,Student Name,Email,Hostel,Room Number,Room Type,Allocated At",
+            ...rows.map(
+              (r) =>
+                `${r.allocation_id},"${r.full_name}",${r.email},"${r.hostel_name}",${r.room_number},"${r.room_type}",${formatDate(r.allocated_at)}`,
+            ),
+          ].join("\n");
+          const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = "active_room_allocations.csv";
+          link.click();
+        });
+
+      async function loadAllocationPage() {
+        const [appsRes, roomsRes, hostelsRes] = await Promise.all([
+          authFetch("/api/admin/applications"),
+          fetch("/api/rooms"),
+          fetch("/api/hostels"),
+        ]);
+
+        const apps = appsRes.ok ? await appsRes.json() : [];
+        rooms = roomsRes.ok ? await roomsRes.json() : [];
+        const hostels = hostelsRes.ok ? await hostelsRes.json() : [];
+
+        // Students who haven't been assigned a room and weren't rejected
+        eligibleApps = apps.filter(
+          (a) => !a.allocation_id && a.status !== "rejected",
+        );
+
+        document.getElementById("panelHostel").innerHTML =
+          '<option value="all">All Hostels</option>' +
+          hostels
+            .map(
+              (h) => `<option value="${h.hostel_id}">${h.hostel_name}</option>`,
+            )
+            .join("");
+
+        const types = [...new Set(rooms.map((r) => r.room_type))];
+        document.getElementById("panelRoomType").innerHTML =
+          '<option value="all">All Room Types</option>' +
+          types.map((t) => `<option value="${t}">${t}</option>`).join("");
+
+        renderStudents();
+        renderRooms();
+        renderQueue();
+      }
+
+      (async () => {
+        const session = await initPortalShell();
+        if (!session) return;
+        if (localStorage.getItem("role") !== "admin") {
+          window.location.href = "dashboard.html";
+          return;
+        }
+        await loadAllocationPage();
+      })();
+    </script>
+  </body>
+</html>

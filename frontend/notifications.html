@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications | Nile University Accommodation Portal</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .notif-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .tab-pill {
+        padding: 10px 18px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--white);
+        color: var(--text-dark);
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tab-pill.active {
+        background: var(--navy-main);
+        color: var(--white);
+        border-color: var(--navy-main);
+      }
+      .notif-item {
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        cursor: pointer;
+        transition:
+          border-color 0.2s,
+          background 0.2s;
+      }
+      .notif-item.unread {
+        border-left: 4px solid var(--blue-primary);
+        background: #f7faff;
+      }
+      .notif-item:hover {
+        border-color: var(--blue-primary);
+      }
+      .notif-icon-circle {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--blue-soft);
+        color: var(--blue-primary);
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+        flex-shrink: 0;
+      }
+      .notif-body {
+        flex: 1;
+      }
+      .notif-header-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 4px;
+      }
+      .notif-header-row h4 {
+        font-size: 15px;
+        color: var(--navy-dark);
+      }
+      .notif-meta {
+        font-size: 12px;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+      .notif-text {
+        font-size: 13.5px;
+        color: var(--text-dark);
+        line-height: 1.45;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <a
+            href="dashboard.html"
+            class="brand-logo"
+            style="color: #fff; justify-content: center"
+          >
+            <span class="brand-badge">N</span>
+            <span>NILE<br />UNIVERSITY</span>
+          </a>
+
+          <div class="sidebar-profile">
+            <div class="profile-circle" id="sidebarAvatar">ST</div>
+            <h4 id="sidebarName">Student Name</h4>
+            <p id="sidebarMatric">ID Number: NU-STU-001</p>
+          </div>
+
+          <ul class="nav-menu">
+            <li>
+              <a href="dashboard.html"
+                ><span><i class="fa-solid fa-house"></i> Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="apply.html"
+                ><span
+                  ><i class="fa-solid fa-file-signature"></i> My
+                  Application</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="rooms.html"
+                ><span
+                  ><i class="fa-solid fa-bed"></i> Room Availability</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="notifications.html" class="active">
+                <span><i class="fa-solid fa-bell"></i> Notifications</span>
+                <span class="badge-count notif-badge" style="display: none"
+                  >0</span
+                >
+              </a>
+            </li>
+            <li>
+              <a href="settings.html"
+                ><span><i class="fa-solid fa-gear"></i> Settings</span></a
+              >
+            </li>
+            <li>
+              <a href="#" id="logoutBtn"
+                ><span
+                  ><i class="fa-solid fa-right-from-bracket"></i> Logout</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-tagline">Learn &bull; Live &bull; Thrive</div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-area">
+        <header class="topbar">
+          <div style="font-weight: 700; color: var(--navy-dark)">
+            <i
+              class="fa-solid fa-bars"
+              style="margin-right: 10px; color: var(--blue-primary)"
+            ></i>
+            Student Accommodation Portal
+          </div>
+          <div class="topbar-right">
+            <a
+              href="notifications.html"
+              style="
+                position: relative;
+                color: var(--navy-dark);
+                text-decoration: none;
+              "
+            >
+              <i class="fa-solid fa-bell" style="font-size: 18px"></i>
+              <span
+                class="badge-count notif-badge"
+                style="
+                  display: none;
+                  position: absolute;
+                  top: -8px;
+                  right: -10px;
+                "
+                >0</span
+              >
+            </a>
+            <span id="topbarWelcome">WELCOME, STUDENT!</span>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="page-banner">
+            <div>
+              <h1>Notifications</h1>
+              <p>
+                Stay updated with the latest announcements and application
+                updates
+              </p>
+            </div>
+            <i
+              class="fa-solid fa-bell"
+              style="font-size: 48px; opacity: 0.9"
+            ></i>
+          </section>
+
+          <!-- FILTER TABS -->
+          <div class="notif-tabs">
+            <button class="tab-pill active" data-tab="all">
+              <i class="fa-solid fa-bell"></i> All Notifications (<span
+                id="countAll"
+                >0</span
+              >)
+            </button>
+            <button class="tab-pill" data-tab="announcement">
+              <i class="fa-solid fa-bullhorn"></i> Announcements (<span
+                id="countAnnouncements"
+                >0</span
+              >)
+            </button>
+            <button class="tab-pill" data-tab="update">
+              <i class="fa-solid fa-circle-info"></i> Updates (<span
+                id="countUpdates"
+                >0</span
+              >)
+            </button>
+          </div>
+
+          <div class="grid-2-wide">
+            <!-- LEFT: NOTIFICATIONS LIST -->
+            <div id="notificationsList">
+              <div
+                class="card"
+                style="text-align: center; color: var(--text-muted)"
+              >
+                Loading notifications...
+              </div>
+            </div>
+
+            <!-- RIGHT: FILTERS & QUICK INFO -->
+            <div style="display: flex; flex-direction: column; gap: 18px">
+              <div class="card">
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-filter"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  Filter Notifications
+                </div>
+                <div class="form-group">
+                  <select id="typeSelect" class="form-control">
+                    <option value="all">All Types</option>
+                    <option value="announcement">Announcements</option>
+                    <option value="update">
+                      Application &amp; Allocation Updates
+                    </option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <select id="dateSelect" class="form-control">
+                    <option value="all">All Dates</option>
+                    <option value="7">Last 7 Days</option>
+                    <option value="30">Last 30 Days</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" id="refreshNotifBtn">
+                  <i class="fa-solid fa-rotate"></i> Refresh
+                </button>
+              </div>
+
+              <div class="card">
+                <div class="card-title">
+                  <i
+                    class="fa-solid fa-circle-info"
+                    style="color: var(--blue-primary)"
+                  ></i>
+                  Quick Info
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    margin-bottom: 14px;
+                  "
+                >
+                  <div class="notif-icon-circle">
+                    <i class="fa-regular fa-calendar-check"></i>
+                  </div>
+                  <div>
+                    <div style="font-size: 12px; color: var(--text-muted)">
+                      Application Deadline
+                    </div>
+                    <div
+                      id="deadlineDisplay"
+                      style="
+                        font-size: 17px;
+                        font-weight: 800;
+                        color: var(--navy-dark);
+                      "
+                    >
+                      Loading...
+                    </div>
+                  </div>
+                </div>
+                <div class="info-strip" style="margin-top: 0">
+                  <i class="fa-solid fa-envelope"></i>
+                  <strong>Need Help?</strong> Contact the Accommodation Office
+                  at <em>accommodation@nileuniversity.edu.ng</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      let allNotifications = [];
+      let currentTab = "all";
+
+      function isAnnouncement(n) {
+        return (n.notification_type || "").toLowerCase() === "announcement";
+      }
+
+      function renderNotifications() {
+        const container = document.getElementById("notificationsList");
+        const typeFilter = document.getElementById("typeSelect").value;
+        const daysFilter = document.getElementById("dateSelect").value;
+
+        const announcementsCount =
+          allNotifications.filter(isAnnouncement).length;
+        const updatesCount = allNotifications.length - announcementsCount;
+
+        document.getElementById("countAll").textContent =
+          allNotifications.length;
+        document.getElementById("countAnnouncements").textContent =
+          announcementsCount;
+        document.getElementById("countUpdates").textContent = updatesCount;
+
+        const filtered = allNotifications.filter((n) => {
+          const ann = isAnnouncement(n);
+          if (currentTab === "announcement" && !ann) return false;
+          if (currentTab === "update" && ann) return false;
+          if (typeFilter === "announcement" && !ann) return false;
+          if (typeFilter === "update" && ann) return false;
+
+          if (daysFilter !== "all" && n.sent_at) {
+            const ageDays =
+              (Date.now() - new Date(n.sent_at).getTime()) /
+              (1000 * 60 * 60 * 24);
+            if (ageDays > Number(daysFilter)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+          <div class="card" style="text-align: center; padding: 36px; color: var(--text-muted);">
+            <i class="fa-regular fa-bell-slash" style="font-size: 28px; margin-bottom: 8px; display: block;"></i>
+            No notifications match this filter.
+          </div>`;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((n) => {
+            const ann = isAnnouncement(n);
+            const badgeClass = ann ? "pill-blue" : "pill-green";
+            const badgeLabel = ann ? "Announcement" : "Update";
+            const iconClass = ann ? "fa-bullhorn" : "fa-circle-info";
+            const timeStr = n.sent_at
+              ? new Date(n.sent_at).toLocaleString("en-GB", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })
+              : "";
+
+            return `
+          <div class="notif-item ${n.is_read ? "" : "unread"}" onclick="markAsRead(${n.notification_id})">
+            <div class="notif-icon-circle"><i class="fa-solid ${iconClass}"></i></div>
+            <div class="notif-body">
+              <div class="notif-header-row">
+                <h4>${n.title}</h4>
+                <span class="pill ${badgeClass}">${badgeLabel}</span>
+              </div>
+              <div class="notif-meta">${timeStr} ${n.is_read ? "" : "&bull; <strong>Unread</strong>"}</div>
+              <div class="notif-text">${n.message}</div>
+            </div>
+          </div>`;
+          })
+          .join("");
+      }
+
+      async function loadNotifications() {
+        const res = await authFetch("/api/notifications");
+        if (res.ok) {
+          allNotifications = await res.json();
+          renderNotifications();
+        }
+      }
+
+      async function markAsRead(id) {
+        const target = allNotifications.find((n) => n.notification_id === id);
+        if (!target || target.is_read) return;
+        const res = await authFetch(`/api/notifications/${id}/read`, {
+          method: "PATCH",
+        });
+        if (res.ok) {
+          target.is_read = true;
+          renderNotifications();
+          const unread = allNotifications.filter((n) => !n.is_read).length;
+          document.querySelectorAll(".notif-badge").forEach((b) => {
+            b.textContent = unread;
+            b.style.display = unread > 0 ? "inline-block" : "none";
+          });
+        }
+      }
+
+      document.querySelectorAll(".tab-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document
+            .querySelectorAll(".tab-pill")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          currentTab = btn.dataset.tab;
+          renderNotifications();
+        });
+      });
+
+      document
+        .getElementById("typeSelect")
+        .addEventListener("change", renderNotifications);
+      document
+        .getElementById("dateSelect")
+        .addEventListener("change", renderNotifications);
+      document
+        .getElementById("refreshNotifBtn")
+        .addEventListener("click", loadNotifications);
+
+      (async () => {
+        const session = await initPortalShell();
+        if (!session) return;
+        await loadNotifications();
+
+        try {
+          const periodRes = await fetch("/api/periods/active");
+          if (periodRes.ok) {
+            const period = await periodRes.json();
+            document.getElementById("deadlineDisplay").textContent = formatDate(
+              period.closing_date,
+            );
+          } else {
+            document.getElementById("deadlineDisplay").textContent =
+              "No Active Period";
+          }
+        } catch {
+          document.getElementById("deadlineDisplay").textContent = "N/A";
+        }
+      })();
+    </script>
+  </body>
+</html>

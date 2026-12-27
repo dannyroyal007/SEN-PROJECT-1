@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application Management | Nile University Accommodation Portal</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .filter-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1.4fr auto;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .kpi-grid-4 {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 18px;
+      }
+      .kpi-card {
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 14px;
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .kpi-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: var(--blue-soft);
+        color: var(--blue-primary);
+        display: grid;
+        place-items: center;
+        font-size: 18px;
+      }
+      .btn-sm {
+        padding: 6px 12px;
+        font-size: 12.5px;
+        border-radius: 6px;
+        width: auto;
+      }
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(7, 34, 89, 0.55);
+        display: none;
+        place-items: center;
+        z-index: 50;
+        padding: 16px;
+      }
+      .modal-backdrop.open {
+        display: grid;
+      }
+      @media (max-width: 900px) {
+        .filter-bar,
+        .kpi-grid-4 {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="portal-layout">
+      <!-- ADMIN SIDEBAR -->
+      <aside class="sidebar">
+        <div>
+          <a
+            href="admin-dashboard.html"
+            class="brand-logo"
+            style="color: #fff; justify-content: center"
+          >
+            <span class="brand-badge">N</span>
+            <span>NILE<br />UNIVERSITY</span>
+          </a>
+
+          <div class="sidebar-profile">
+            <div class="profile-circle" id="sidebarAvatar">AD</div>
+            <h4 id="sidebarName">Admin</h4>
+            <p>Accommodation Office</p>
+          </div>
+
+          <ul class="nav-menu">
+            <li>
+              <a href="admin-dashboard.html"
+                ><span><i class="fa-solid fa-house"></i> Dashboard</span></a
+              >
+            </li>
+            <li>
+              <a href="admin-applications.html" class="active"
+                ><span
+                  ><i class="fa-solid fa-file-lines"></i> Applications</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="admin-hostels.html"
+                ><span
+                  ><i class="fa-solid fa-building"></i> Hostel Management</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="admin-allocations.html"
+                ><span
+                  ><i class="fa-solid fa-users-rectangle"></i> Room
+                  Allocation</span
+                ></a
+              >
+            </li>
+            <li>
+              <a href="#" id="logoutBtn"
+                ><span
+                  ><i class="fa-solid fa-right-from-bracket"></i> Logout</span
+                ></a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-tagline">Learn &bull; Live &bull; Thrive</div>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <div class="main-area">
+        <header class="topbar">
+          <div style="font-weight: 700; color: var(--navy-dark)">
+            <i
+              class="fa-solid fa-bars"
+              style="margin-right: 10px; color: var(--blue-primary)"
+            ></i>
+            Admin Portal
+          </div>
+          <div class="topbar-right">
+            <span id="topbarWelcome">WELCOME, ADMIN!</span>
+          </div>
+        </header>
+
+        <main class="page-content">
+          <section class="page-banner">
+            <div>
+              <h1>Application Management</h1>
+              <p>View, review and manage hostel applications</p>
+            </div>
+            <i
+              class="fa-solid fa-file-signature"
+              style="font-size: 48px; opacity: 0.9"
+            ></i>
+          </section>
+
+          <div id="appsAlert" class="alert-box"></div>
+
+          <!-- FILTER BAR -->
+          <div class="card" style="margin-bottom: 18px; padding: 16px">
+            <div class="filter-bar" style="margin-bottom: 0">
+              <select id="filterPeriod" class="form-control">
+                <option value="all">All Periods</option>
+              </select>
+              <select id="filterStatus" class="form-control">
+                <option value="all">All Statuses</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="waitlisted">Waitlisted</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <select id="filterHostel" class="form-control">
+                <option value="all">All Hostels</option>
+              </select>
+              <input
+                type="text"
+                id="searchStudent"
+                class="form-control"
+                placeholder="Search by name, email or ID..."
+              />
+              <button
+                type="button"
+                id="resetFiltersBtn"
+                class="btn btn-outline"
+                style="width: auto"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 SUMMARY CARDS -->
+          <div class="kpi-grid-4">
+            <div class="kpi-card">
+              <div class="kpi-icon"><i class="fa-solid fa-file-lines"></i></div>
+              <div>
+                <div
+                  style="
+                    font-size: 22px;
+                    font-weight: 800;
+                    color: var(--navy-dark);
+                  "
+                  id="statTotal"
+                >
+                  0
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-muted)">
+                  Total Applications
+                </div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background: #def7ec; color: #03543f">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div>
+                <div
+                  style="
+                    font-size: 22px;
+                    font-weight: 800;
+                    color: var(--navy-dark);
+                  "
+                  id="statApproved"
+                >
+                  0
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-muted)">
+                  Approved
+                </div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background: #fef3c7; color: #92400e">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <div>
+                <div
+                  style="
+                    font-size: 22px;
+                    font-weight: 800;
+                    color: var(--navy-dark);
+                  "
+                  id="statPending"
+                >
+                  0
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-muted)">
+                  Pending / Waitlisted
+                </div>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background: #fde8e8; color: #9b1c1c">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </div>
+              <div>
+                <div
+                  style="
+                    font-size: 22px;
+                    font-weight: 800;
+                    color: var(--navy-dark);
+                  "
+                  id="statRejected"
+                >
+                  0
+                </div>
+                <div style="font-size: 12.5px; color: var(--text-muted)">
+                  Rejected
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- APPLICATIONS TABLE -->
+          <div class="card">
+            <div class="card-title">
+              <i
+                class="fa-solid fa-list-check"
+                style="color: var(--blue-primary)"
+              ></i>
+              Applications List
+              <button
+                type="button"
+                id="exportCsvBtn"
+                class="btn btn-outline btn-sm"
+              >
+                <i class="fa-solid fa-file-excel"></i> Export to Excel (CSV)
+              </button>
+            </div>
+
+            <div style="overflow-x: auto">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Student Name</th>
+                    <th>Student ID</th>
+                    <th>Preferred Hostel</th>
+                    <th>Assigned Room</th>
+                    <th>Status</th>
+                    <th>Application Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applicationsTableBody">
+                  <tr>
+                    <td
+                      colspan="8"
+                      style="text-align: center; color: var(--text-muted)"
+                    >
+                      Loading applications...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- BOTTOM ACTION BAR -->
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 16px;
+              margin-top: 18px;
+              flex-wrap: wrap;
+            "
+          >
+            <div class="info-strip" style="margin-top: 0; flex: 1">
+              <i class="fa-solid fa-circle-info"></i>
+              <strong>Quick Information:</strong> You can review applications,
+              update statuses, or proceed directly to Room Allocation.
+            </div>
+            <a
+              href="admin-allocations.html"
+              class="btn btn-primary"
+              style="width: auto"
+            >
+              <i class="fa-solid fa-users-rectangle"></i> Proceed to Room
+              Allocation &rarr;
+            </a>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- REVIEW / DETAILS MODAL -->
+    <div class="modal-backdrop" id="reviewModal">
+      <div class="auth-card" style="max-width: 520px">
+        <div class="card-title">
+          <i
+            class="fa-solid fa-clipboard-check"
+            style="color: var(--blue-primary)"
+          ></i>
+          Review Student Application
+          <button
+            type="button"
+            id="closeReviewBtn"
+            style="
+              background: none;
+              border: none;
+              font-size: 20px;
+              cursor: pointer;
+              color: var(--text-muted);
+            "
+          >
+            &times;
+          </button>
+        </div>
+
+        <div
+          id="modalStudentSummary"
+          class="info-strip"
+          style="margin-top: 0; margin-bottom: 14px"
+        ></div>
+
+        <form id="reviewDecisionForm">
+          <input type="hidden" id="modalAppId" />
+          <div class="form-group">
+            <label>Decision <span>*</span></label>
+            <select id="modalDecision" class="form-control">
+              <option value="approved">Approve &amp; Assign Room</option>
+              <option value="waitlisted">Move to Waitlist</option>
+              <option value="rejected">Reject Application</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="roomSelectGroup">
+            <label>Assign Available Room <span>*</span></label>
+            <select id="modalRoomSelect" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label>Decision Note (sent to student)</label>
+            <input
+              type="text"
+              id="modalNote"
+              class="form-control"
+              placeholder="e.g. Approved for 2026/2027 session"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="fa-solid fa-check"></i> Save Decision
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+      let allApps = [];
+      let allRooms = [];
+      let filteredApps = [];
+
+      function statusPill(status) {
+        const s = (status || "pending").toLowerCase();
+        if (s === "approved")
+          return '<span class="pill pill-green">Approved</span>';
+        if (s === "rejected")
+          return '<span class="pill pill-red">Rejected</span>';
+        if (s === "waitlisted")
+          return '<span class="pill pill-blue">Waitlisted</span>';
+        return '<span class="pill pill-yellow">Pending</span>';
+      }
+
+      function applyFilters() {
+        const period = document.getElementById("filterPeriod").value;
+        const status = document.getElementById("filterStatus").value;
+        const hostel = document.getElementById("filterHostel").value;
+        const query = document
+          .getElementById("searchStudent")
+          .value.trim()
+          .toLowerCase();
+
+        filteredApps = allApps.filter((a) => {
+          if (period !== "all" && a.period_name !== period) return false;
+          if (
+            status !== "all" &&
+            (a.status || "pending").toLowerCase() !== status
+          )
+            return false;
+          if (hostel !== "all" && a.preferred_hostel !== hostel) return false;
+          if (query) {
+            const idStr = `nu-stu-${a.student_id}`;
+            const hay = `${a.full_name} ${a.email} ${idStr}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        renderTable();
+      }
+
+      function renderTable() {
+        const tbody = document.getElementById("applicationsTableBody");
+        if (filteredApps.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="8" style="text-align:center; color: var(--text-muted);">No matching applications found.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filteredApps
+          .map(
+            (a, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${a.full_name}</strong><br /><span style="font-size:12px; color:var(--text-muted);">${a.email}</span></td>
+          <td>NU-STU-${a.student_id}</td>
+          <td>${a.preferred_hostel}</td>
+          <td>${a.room_number ? `${a.allocated_hostel} - Rm ${a.room_number}` : '<span style="color:var(--text-muted);">Not assigned</span>'}</td>
+          <td>${statusPill(a.status)}</td>
+          <td>${formatDate(a.submitted_at)}</td>
+          <td style="white-space: nowrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openReviewModal(${a.application_id})">Review</button>
+          </td>
+        </tr>`,
+          )
+          .join("");
+      }
+
+      function openReviewModal(appId) {
+        const app = allApps.find((a) => a.application_id === appId);
+        if (!app) return;
+
+        document.getElementById("modalAppId").value = app.application_id;
+        document.getElementById("modalNote").value = app.decision_note || "";
+        document.getElementById("modalStudentSummary").innerHTML = `
+        <strong>${app.full_name}</strong> (NU-STU-${app.student_id}) &bull; Gender: ${app.gender} &bull; Year ${app.year_of_study}<br />
+        Preferred Hostel: <strong>${app.preferred_hostel}</strong> &bull; Period: ${app.period_name}
+      `;
+
+        const roomSelect = document.getElementById("modalRoomSelect");
+        const availableRooms = allRooms.filter(
+          (r) => Number(r.active_occupants) < Number(r.capacity),
+        );
+        roomSelect.innerHTML =
+          availableRooms.length === 0
+            ? '<option value="">No rooms with available space</option>'
+            : availableRooms
+                .map((r) => {
+                  const free = Number(r.capacity) - Number(r.active_occupants);
+                  const selected =
+                    r.hostel_id === app.preferred_hostel_id ? "selected" : "";
+                  return `<option value="${r.room_id}" ${selected}>${r.hostel_name} — Room ${r.room_number} (${r.room_type}, ${free} space(s) left)</option>`;
+                })
+                .join("");
+
+        document.getElementById("modalDecision").value =
+          app.status === "rejected" ? "rejected" : "approved";
+        document.getElementById("roomSelectGroup").style.display =
+          document.getElementById("modalDecision").value === "approved"
+            ? "block"
+            : "none";
+        document.getElementById("reviewModal").classList.add("open");
+      }
+
+      document
+        .getElementById("modalDecision")
+        .addEventListener("change", (e) => {
+          document.getElementById("roomSelectGroup").style.display =
+            e.target.value === "approved" ? "block" : "none";
+        });
+
+      document
+        .getElementById("closeReviewBtn")
+        .addEventListener("click", () => {
+          document.getElementById("reviewModal").classList.remove("open");
+        });
+
+      document
+        .getElementById("reviewDecisionForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const application_id = Number(
+            document.getElementById("modalAppId").value,
+          );
+          const decision = document.getElementById("modalDecision").value;
+          const decision_note = document
+            .getElementById("modalNote")
+            .value.trim();
+          const alertBox = document.getElementById("appsAlert");
+
+          let res;
+          if (decision === "approved") {
+            const room_id = Number(
+              document.getElementById("modalRoomSelect").value,
+            );
+            if (!room_id) {
+              alert("Please select an available room first.");
+              return;
+            }
+            res = await authFetch("/api/admin/allocations", {
+              method: "POST",
+              body: JSON.stringify({ application_id, room_id, decision_note }),
+            });
+          } else {
+            res = await authFetch(
+              `/api/admin/applications/${application_id}/decision`,
+              {
+                method: "PATCH",
+                body: JSON.stringify({ status: decision, decision_note }),
+              },
+            );
+          }
+
+          const data = await res.json();
+          alertBox.textContent = res.ok
+            ? data.message
+            : data.error || "Action failed.";
+          alertBox.className = `alert-box ${res.ok ? "success" : "error"}`;
+          document.getElementById("reviewModal").classList.remove("open");
+          if (res.ok) await loadData();
+        });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const headers = [
+          "Application ID",
+          "Student Name",
+          "Email",
+          "Preferred Hostel",
+          "Assigned Room",
+          "Status",
+          "Submitted At",
+        ];
+        const rows = filteredApps.map((a) => [
+          a.application_id,
+          `"${a.full_name}"`,
+          a.email,
+          `"${a.preferred_hostel}"`,
+          a.room_number
+            ? `"${a.allocated_hostel} - ${a.room_number}"`
+            : "Unassigned",
+          a.status,
+          formatDate(a.submitted_at),
+        ]);
+        const csv = [headers.join(","), ...rows.map((r) => r.join(","))].join(
+          "\n",
+        );
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "hostel_applications.csv";
+        link.click();
+      });
+
+      ["filterPeriod", "filterStatus", "filterHostel"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", applyFilters);
+      });
+      document
+        .getElementById("searchStudent")
+        .addEventListener("input", applyFilters);
+      document
+        .getElementById("resetFiltersBtn")
+        .addEventListener("click", () => {
+          document.getElementById("filterPeriod").value = "all";
+          document.getElementById("filterStatus").value = "all";
+          document.getElementById("filterHostel").value = "all";
+          document.getElementById("searchStudent").value = "";
+          applyFilters();
+        });
+
+      async function loadData() {
+        const [appsRes, roomsRes] = await Promise.all([
+          authFetch("/api/admin/applications"),
+          fetch("/api/rooms"),
+        ]);
+        allApps = appsRes.ok ? await appsRes.json() : [];
+        allRooms = roomsRes.ok ? await roomsRes.json() : [];
+
+        const approved = allApps.filter((a) => a.status === "approved").length;
+        const rejected = allApps.filter((a) => a.status === "rejected").length;
+        const pending = allApps.length - approved - rejected;
+
+        document.getElementById("statTotal").textContent = allApps.length;
+        document.getElementById("statApproved").textContent = approved;
+        document.getElementById("statPending").textContent = pending;
+        document.getElementById("statRejected").textContent = rejected;
+
+        const periods = [...new Set(allApps.map((a) => a.period_name))];
+        const hostels = [...new Set(allApps.map((a) => a.preferred_hostel))];
+        document.getElementById("filterPeriod").innerHTML =
+          '<option value="all">All Periods</option>' +
+          periods.map((p) => `<option value="${p}">${p}</option>`).join("");
+        document.getElementById("filterHostel").innerHTML =
+          '<option value="all">All Hostels</option>' +
+          hostels.map((h) => `<option value="${h}">${h}</option>`).join("");
+
+        applyFilters();
+      }
+
+      (async () => {
+        const session = await initPortalShell();
+        if (!session) return;
+        if (localStorage.getItem("role") !== "admin") {
+          window.location.href = "dashboard.html";
+          return;
+        }
+        await loadData();
+      })();
+    </script>
+  </body>
+</html>

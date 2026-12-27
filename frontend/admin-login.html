@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Nile University Accommodation Portal</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="public-nav">
+      <a href="login.html" class="brand-logo">
+        <span class="brand-badge">N</span>
+        <span>NILE<br />UNIVERSITY</span>
+      </a>
+      <div class="public-nav-links">
+        <a href="login.html">Student Login</a>
+        <span>&bull;</span>
+        <span style="color: var(--text-muted); font-size: 13px"
+          >Learn &bull; Live &bull; Thrive</span
+        >
+      </div>
+    </nav>
+
+    <div class="auth-wrapper">
+      <!-- LEFT HERO -->
+      <section class="auth-hero">
+        <div class="auth-hero-copy">
+          <div
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 12px;
+              margin-bottom: 16px;
+            "
+          >
+            <div
+              style="
+                width: 48px;
+                height: 48px;
+                border-radius: 12px;
+                background: rgba(255, 255, 255, 0.18);
+                display: grid;
+                place-items: center;
+                font-size: 22px;
+              "
+            >
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <div>
+              <h1 style="font-size: 32px; margin-bottom: 2px">Admin Login</h1>
+              <p style="font-size: 14px; opacity: 0.85">
+                Accommodation Management Portal
+              </p>
+            </div>
+          </div>
+          <p>
+            Manage hostel applications, room allocations, and university
+            accommodation resources.
+          </p>
+
+          <div class="hero-features" style="flex-direction: column; gap: 12px">
+            <div class="hero-feature-item">
+              <i class="fa-regular fa-circle-check"></i> Track and review
+              student applications
+            </div>
+            <div class="hero-feature-item">
+              <i class="fa-regular fa-circle-check"></i> Manage room allocations
+              and capacity
+            </div>
+            <div class="hero-feature-item">
+              <i class="fa-regular fa-circle-check"></i> Broadcast announcements
+              and export reports
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-campus-card">
+          <span>Nile University of Nigeria</span>
+          <h3>Student Accommodation Office</h3>
+        </div>
+      </section>
+
+      <!-- RIGHT LOGIN CARD -->
+      <section class="auth-form-area">
+        <div class="auth-card narrow">
+          <div class="auth-header">
+            <div class="auth-avatar-icon">
+              <i class="fa-solid fa-users-gear"></i>
+            </div>
+            <h2>Welcome Back, Admin</h2>
+            <p>Sign in to access the accommodation management system</p>
+          </div>
+
+          <div id="adminLoginAlert" class="alert-box"></div>
+
+          <form id="adminLoginForm">
+            <div class="form-group">
+              <label for="adminEmail">Admin Email <span>*</span></label>
+              <input
+                type="email"
+                id="adminEmail"
+                class="form-control"
+                placeholder="admin@nileuniversity.edu.ng"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="adminPassword">Password <span>*</span></label>
+              <div style="position: relative">
+                <input
+                  type="password"
+                  id="adminPassword"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  required
+                  style="padding-right: 40px"
+                />
+                <button
+                  type="button"
+                  id="toggleAdminPass"
+                  style="
+                    position: absolute;
+                    right: 12px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background: none;
+                    border: none;
+                    color: var(--text-muted);
+                    cursor: pointer;
+                  "
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="checkbox-row" style="justify-content: space-between">
+              <label
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 6px;
+                  cursor: pointer;
+                "
+              >
+                <input type="checkbox" id="adminRememberMe" /> Remember Me
+              </label>
+              <a
+                href="forgot-password.html"
+                style="
+                  color: var(--blue-primary);
+                  font-weight: 600;
+                  text-decoration: none;
+                "
+                >Forgot Password?</a
+              >
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-right-to-bracket"></i> Login
+            </button>
+          </form>
+
+          <div
+            class="info-strip"
+            style="display: flex; align-items: flex-start; gap: 10px"
+          >
+            <i
+              class="fa-solid fa-circle-info"
+              style="margin-top: 2px; color: var(--blue-primary)"
+            ></i>
+            <div>
+              <strong>Authorized personnel only.</strong><br />
+              For access issues, please contact the IT Department.
+            </div>
+          </div>
+
+          <div class="auth-footer-link">
+            Are you a student? <a href="login.html">Student Login</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const savedAdminEmail = localStorage.getItem("rememberedAdminEmail");
+      if (savedAdminEmail) {
+        document.getElementById("adminEmail").value = savedAdminEmail;
+        document.getElementById("adminRememberMe").checked = true;
+      }
+
+      document
+        .getElementById("toggleAdminPass")
+        .addEventListener("click", () => {
+          const input = document.getElementById("adminPassword");
+          const icon = document.querySelector("#toggleAdminPass i");
+          const hidden = input.type === "password";
+          input.type = hidden ? "text" : "password";
+          icon.className = hidden
+            ? "fa-regular fa-eye-slash"
+            : "fa-regular fa-eye";
+        });
+
+      document
+        .getElementById("adminLoginForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const alertBox = document.getElementById("adminLoginAlert");
+          alertBox.className = "alert-box";
+
+          const email = document.getElementById("adminEmail").value.trim();
+          const password = document.getElementById("adminPassword").value;
+
+          if (document.getElementById("adminRememberMe").checked) {
+            localStorage.setItem("rememberedAdminEmail", email);
+          } else {
+            localStorage.removeItem("rememberedAdminEmail");
+          }
+
+          try {
+            const res = await fetch("/api/auth/login", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ email, password }),
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+              alertBox.textContent = data.error || "Admin login failed.";
+              alertBox.classList.add("error");
+              return;
+            }
+
+            if (data.role !== "admin") {
+              alertBox.textContent =
+                "This portal is restricted to administrators. Use Student Login instead.";
+              alertBox.classList.add("error");
+              return;
+            }
+
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("role", data.role);
+            localStorage.setItem("user", JSON.stringify(data.user));
+            window.location.href = "admin-dashboard.html";
+          } catch (err) {
+            alertBox.textContent =
+              "Network error. Please check your connection.";
+            alertBox.classList.add("error");
+          }
+        });
+    </script>
+  </body>
+</html>
