@@ -221,7 +221,7 @@
 
       async function loadRooms() {
         try {
-          const res = await fetch("/api/rooms");
+          const res = await authfetch("/api/rooms");
           if (!res.ok) return;
           allRooms = await res.json();
 

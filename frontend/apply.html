@@ -325,7 +325,7 @@
 
         // Load hostels into select dropdown
         try {
-          const res = await fetch("/api/hostels");
+          const res = await authfetch("/api/hostels");
           if (res.ok) {
             const hostels = await res.json();
             const select = document.getElementById("preferred_hostel_id");

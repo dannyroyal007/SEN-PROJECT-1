@@ -31,6 +31,17 @@ function authenticateToken(req, res, next) {
     next();
   });
 }
+function optionalAuth(req, res, next) {
+  const authHeader = req.headers['authorization'];
+  const token = authHeader && authHeader.split(' ')[1];
+  if (!token) return next();
+
+  jwt.verify(token, JWT_SECRET, (err, user) => {
+    if (!err) req.user = user;
+    next();
+  });
+}
+
 
 // ==========================================
 // 1. HEALTH & PUBLIC DATA ROUTES
@@ -45,8 +56,16 @@ app.get('/api/health', async (req, res) => {
   }
 });
 
-app.get('/api/hostels', async (req, res) => {
+app.get('/api/hostels', optionalAuth, async (req, res) => {
   try {
+    if (req.user && req.user.role === 'student' && req.user.gender) {
+      const { rows } = await pool.query(
+        'SELECT * FROM hostel WHERE LOWER(gender_type) = LOWER($1) ORDER BY hostel_name',
+        [req.user.gender]
+      );
+      return res.json(rows);
+    }
+
     const { rows } = await pool.query('SELECT * FROM hostel ORDER BY hostel_name');
     res.json(rows);
   } catch (err) {
@@ -55,10 +74,14 @@ app.get('/api/hostels', async (req, res) => {
   }
 });
 
-app.get('/api/rooms', async (req, res) => {
+app.get('/api/rooms', optionalAuth, async (req, res) => {
   try {
-    const { rows } = await pool.query(`
-      SELECT
+    const isStudent = req.user && req.user.role === 'student' && req.user.gender;
+    const params = isStudent ? [req.user.gender] : [];
+    const whereClause = isStudent ? 'WHERE LOWER(h.gender_type) = LOWER($1)' : '';
+
+    const { rows } = await pool.query(
+      `SELECT
         r.room_id,
         r.room_number,
         r.capacity,
@@ -70,15 +93,18 @@ app.get('/api/rooms', async (req, res) => {
       FROM room r
       JOIN hostel h ON h.hostel_id = r.hostel_id
       LEFT JOIN allocation a ON a.room_id = r.room_id
+      ${whereClause}
       GROUP BY r.room_id, h.hostel_id
-      ORDER BY h.hostel_name, r.room_number
-    `);
+      ORDER BY h.hostel_name, r.room_number`,
+      params
+    );
     res.json(rows);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: err.message });
   }
 });
+
 
 app.get('/api/periods/active', async (req, res) => {
   try {
@@ -125,10 +151,11 @@ app.post('/api/auth/register', async (req, res) => {
 
     const student = rows[0];
     const token = jwt.sign(
-      { id: student.student_id, role: 'student', email: student.email },
-      JWT_SECRET,
-      { expiresIn: '24h' }
+        { id: student.student_id, role: 'student', email: student.email, gender: student.gender },
+        JWT_SECRET,
+        { expiresIn: '24h' }
     );
+
 
     res.status(201).json({
       message: 'Registration successful',
@@ -161,10 +188,11 @@ app.post('/api/auth/login', async (req, res) => {
       }
 
       const token = jwt.sign(
-        { id: student.student_id, role: 'student', email: student.email },
-        JWT_SECRET,
-        { expiresIn: '24h' }
+            { id: student.student_id, role: 'student', email: student.email, gender: student.gender },
+            JWT_SECRET,
+            { expiresIn: '24h' }
       );
+
 
       delete student.password_hash;
       return res.json({ message: 'Login successful', token, role: 'student', user: student });
@@ -224,6 +252,20 @@ app.post('/api/applications', authenticateToken, async (req, res) => {
     if (duplicate.rows.length > 0) {
       return res.status(409).json({ error: 'You have already submitted an application for this period.' });
     }
+    const hostelCheck = await pool.query(
+  'SELECT gender_type FROM hostel WHERE hostel_id = $1',
+  [preferred_hostel_id]
+);
+if (hostelCheck.rows.length === 0) {
+  return res.status(404).json({ error: 'Selected hostel does not exist.' });
+}
+const policy = (hostelCheck.rows[0].gender_type || '').toLowerCase();
+const studentGender = (req.user.gender || '').toLowerCase();
+if (studentGender && policy !== studentGender) {
+  return res.status(403).json({
+    error: `Applications to this hostel are restricted to ${policy} students only.`
+  });
+}
 
     const { rows } = await pool.query(
       `INSERT INTO application (student_id, period_id, preferred_hostel_id)
@@ -526,6 +568,10 @@ app.post('/api/admin/hostels', authenticateToken, requireAdmin, async (req, res)
   if (!hostel_name || !gender_type) {
     return res.status(400).json({ error: 'Hostel name and gender policy are required.' });
   }
+  if (!['male', 'female'].includes((gender_type || '').toLowerCase())) {
+    return res.status(400).json({ error: 'Gender policy must be either male or female.' });
+  }
+
   try {
     const { rows } = await pool.query(
       'INSERT INTO hostel (hostel_name, gender_type) VALUES ($1, $2) RETURNING *',
